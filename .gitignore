@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-test
+.next
+out
+coverage
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+!.env.test.example
+apps/backend/storage
+apps/backend/storage-test
+apps/backend/src/generated
+apps/frontend/test-results
+apps/frontend/playwright-report
+apps/frontend/next-env.d.ts

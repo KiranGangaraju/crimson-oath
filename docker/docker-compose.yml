@@ -1,0 +1,59 @@
+# PostgreSQL for local development:   docker compose -f docker/docker-compose.yml up -d db
+# Full production-like stack:         docker compose -f docker/docker-compose.yml --profile app up -d --build
+# Secrets come from docker/.env (copy docker/.env.example). Only 127.0.0.1 is bound on the host.
+name: vellum
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vellum}
+      POSTGRES_USER: ${POSTGRES_USER:-vellum}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in docker/.env}
+    ports:
+      - '127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    profiles: [app]
+    build: { context: .., dockerfile: docker/backend.Dockerfile }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: ../apps/backend/.env.production
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-vellum}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-vellum}?schema=public
+      STORAGE_DIR: /data/storage
+    ports:
+      - '127.0.0.1:3001:3001'
+    volumes:
+      - storage:/data/storage
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3001/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    profiles: [app]
+    build:
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001/api/v1}
+    restart: unless-stopped
+    depends_on: { backend: { condition: service_healthy } }
+    ports:
+      - '127.0.0.1:3000:3000'
+
+volumes:
+  pgdata:
+  storage:

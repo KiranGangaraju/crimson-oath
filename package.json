@@ -1,0 +1,24 @@
+{
+  "name": "vellum",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "predev": "node scripts/check-ports.mjs && pnpm --filter @vellum/shared build",
+    "dev": "pnpm --parallel --filter @vellum/backend --filter @vellum/frontend run dev",
+    "prebuild": "pnpm --filter @vellum/shared build",
+    "build": "pnpm --filter @vellum/backend --filter @vellum/frontend run build",
+    "lint": "pnpm --filter @vellum/shared build && pnpm -r run lint",
+    "typecheck": "pnpm --filter @vellum/shared build && pnpm -r run typecheck",
+    "test": "pnpm --filter @vellum/shared build && pnpm -r run test",
+    "test:e2e": "pnpm --filter @vellum/frontend run test:e2e",
+    "db:migrate": "pnpm --filter @vellum/backend run db:migrate",
+    "db:seed": "pnpm --filter @vellum/backend run db:seed",
+    "format": "prettier --write .",
+    "audit": "pnpm audit --prod"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "typescript": "5.9.3"
+  }
+}

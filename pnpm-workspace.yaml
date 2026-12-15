@@ -1,0 +1,21 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Security: @prisma/config pins effect@3.20.0 (GHSA-7589-6fvf-x4pw, ReDoS). Same-major patched release.
+overrides:
+  effect: 3.22.6
+
+onlyBuiltDependencies:
+  - argon2
+  - "@prisma/engines"
+  - prisma
+  - "@nestjs/core"
+  - unrs-resolver
+  - sharp
+
+# Not needed: esbuild and @parcel/watcher ship prebuilt platform binaries; @scarf/scarf is install telemetry.
+ignoredBuiltDependencies:
+  - esbuild
+  - "@parcel/watcher"
+  - "@scarf/scarf"
