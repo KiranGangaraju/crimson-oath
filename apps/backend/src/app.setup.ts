@@ -46,7 +46,7 @@ export function configureApp(app: NestExpressApplication): AppConfigService {
     const document = SwaggerModule.createDocument(
       app,
       new DocumentBuilder()
-        .setTitle('Vellum API')
+        .setTitle('Crimson Oath API')
         .setDescription(
           'Secure document workspace API. Authentication uses HttpOnly cookies; every non-GET request needs the ' +
             '`X-CSRF-Token` header obtained from `GET /api/v1/auth/csrf`. Responses use `{ data }` or `{ data, meta }`; ' +

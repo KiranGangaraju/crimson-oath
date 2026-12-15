@@ -93,7 +93,7 @@ export function AnnouncementComposer() {
           <FormError />
           <FormInput name="title" label="Headline" required maxLength={NOTIFICATION_LIMITS.titleMax} placeholder="Office closed on Friday" />
           <FormTextarea name="body" label="Message" required rows={3} maxLength={NOTIFICATION_LIMITS.bodyMax} />
-          <FormInput name="link" label="Link" hint="Optional. A page inside Vellum, e.g. /calendar" placeholder="/calendar" maxLength={NOTIFICATION_LIMITS.linkMax} />
+          <FormInput name="link" label="Link" hint="Optional. A page inside Crimson Oath, e.g. /calendar" placeholder="/calendar" maxLength={NOTIFICATION_LIMITS.linkMax} />
           <AnnouncementPreview control={form.control} />
           <FormActions>
             <FormSubmitButton icon={<Send className="size-4" />}>Review and send</FormSubmitButton>

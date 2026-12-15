@@ -1,4 +1,4 @@
-# Vellum
+# Crimson Oath
 
 A secure team workspace: authentication with sessions and RBAC, profiles, document storage with sharing, projects with Kanban task boards, a shared calendar with invitations and RSVPs, an in-app notification centre, API request logs with audit export, user and role administration, and an activity-audited dashboard. API payloads are end-to-end encrypted between the browser and the API (see [Security](docs/security.md)).
 

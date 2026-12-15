@@ -24,7 +24,7 @@ for (const { port, name } of ports) {
 if (busy.length > 0) {
   console.error(
     `\n✖ Port conflict: ${busy.join(', ')} already in use.\n` +
-      '  Vellum only runs on 3000 (frontend) and 3001 (backend) and will not switch ports.\n' +
+      '  Crimson Oath only runs on 3000 (frontend) and 3001 (backend) and will not switch ports.\n' +
       '  Stop the process using the port, or reuse the already-running server.\n',
   );
   process.exit(1);

@@ -7,6 +7,8 @@ export const SCENES = [
 ] as const;
 export type Scene = (typeof SCENES)[number]['value'];
 export const SCENE_COOKIE = 'vellum_scene';
+/** Remembers whether the desktop sidebar is collapsed to an icon rail. */
+export const SIDEBAR_COOKIE = 'vellum_sidebar';
 
 export function isScene(value: string | undefined): value is Scene {
   return SCENES.some((s) => s.value === value);

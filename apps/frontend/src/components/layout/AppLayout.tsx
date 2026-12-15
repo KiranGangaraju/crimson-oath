@@ -5,10 +5,10 @@ import { AuthProvider } from '@/features/auth/AuthProvider';
 import { DashboardLayout } from './DashboardLayout';
 
 /** Everything behind sign-in: session bootstrap, then the dashboard shell. */
-export function AppLayout({ children, theme, scene }: { children: ReactNode; theme: Theme; scene: Scene }) {
+export function AppLayout({ children, theme, scene, sidebarCollapsed = false }: { children: ReactNode; theme: Theme; scene: Scene; sidebarCollapsed?: boolean }) {
   return (
     <AuthProvider>
-      <DashboardLayout theme={theme} scene={scene}>
+      <DashboardLayout theme={theme} scene={scene} sidebarCollapsed={sidebarCollapsed}>
         {children}
       </DashboardLayout>
     </AuthProvider>

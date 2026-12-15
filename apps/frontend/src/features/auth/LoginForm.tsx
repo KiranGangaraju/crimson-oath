@@ -92,7 +92,7 @@ export function LoginForm() {
         </form>
       </FormProvider>
       <p className="mt-8 text-center text-sm text-ink-3">
-        New to Vellum?{' '}
+        New to Crimson Oath?{' '}
         <Link href="/register" className="rounded-sm font-medium text-accent-text hover:underline">
           Create an account
         </Link>

@@ -22,7 +22,7 @@ async function bootstrap(): Promise<void> {
     await app.listen(config.port);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'EADDRINUSE') {
-      logger.fatal(`Port ${config.port} is already in use. Stop the other process; Vellum will not switch ports.`, 'Bootstrap');
+      logger.fatal(`Port ${config.port} is already in use. Stop the other process; Crimson Oath will not switch ports.`, 'Bootstrap');
       process.exit(1);
     }
     throw error;

@@ -77,7 +77,7 @@ export class EnvironmentVariables {
   MAIL_TRANSPORT: 'outbox' | 'smtp' = 'outbox';
 
   @IsString()
-  MAIL_FROM = 'Vellum <no-reply@vellum.local>';
+  MAIL_FROM = 'Crimson Oath <no-reply@crimson-oath.local>';
 
   @IsOptional()
   @IsString()

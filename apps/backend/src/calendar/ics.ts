@@ -92,7 +92,7 @@ export function buildIcs(event: IcsEvent, now = new Date()): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Vellum//Calendar//EN',
+    'PRODID:-//Crimson Oath//Calendar//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

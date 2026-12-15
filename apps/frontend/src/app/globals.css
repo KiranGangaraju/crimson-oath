@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * Vellum design tokens: "Blood Moon".
+ * Crimson Oath design tokens: "Blood Moon".
  * A battle-anime battlefield (blood moon, scorched ridges, ash and embers, sword slashes) sits behind lacquered glass.
  * Components consume semantic roles only (bg-surface, text-ink-2, border-line …), so light, dark and the four scenes
  * swap in one place. Every colour token is light-dark(light, dark): switching theme only flips color-scheme.
@@ -350,6 +350,17 @@
   dialog::backdrop {
     background: var(--overlay);
     backdrop-filter: blur(6px);
+  }
+  /*
+   * Tailwind 4 resets buttons to the default cursor. Every clickable control gets the pointer here, once,
+   * instead of per component; disabled ones show not-allowed. Utilities (e.g. cursor-grab on cards) still win.
+   */
+  :where(button, [role='button'], [role='tab'], [role='menuitem'], [role='option'], [role='switch'], [role='checkbox'], [role='radio'], summary, select, label:has(input[type='checkbox'], input[type='radio']), input[type='checkbox'], input[type='radio'], input[type='file'], input[type='color']) {
+    cursor: pointer;
+  }
+  :where(button, [role='button'], select, input):disabled,
+  :where([aria-disabled='true']) {
+    cursor: not-allowed;
   }
   input[type='date']::-webkit-calendar-picker-indicator,
   input[type='datetime-local']::-webkit-calendar-picker-indicator,

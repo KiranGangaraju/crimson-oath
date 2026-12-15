@@ -10,7 +10,7 @@ const display = Oswald({ subsets: ['latin'], variable: '--font-oswald', display:
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: 'Vellum', template: '%s · Vellum' },
+  title: { default: 'Crimson Oath', template: '%s · Crimson Oath' },
   description: 'Secure workspace for documents, projects and schedules.',
   robots: { index: false, follow: false },
 };
