@@ -44,6 +44,7 @@ API docs (development): http://localhost:3001/api/docs. In development, emails (
 | --- | --- |
 | `pnpm dev` | Checks ports 3000/3001 are free, then starts API and frontend together |
 | `pnpm build` | Production builds of shared, API and frontend |
+| `pnpm start` | Runs the built API and frontend together on 3000/3001 (run `pnpm build` first) |
 | `pnpm lint` / `pnpm typecheck` | ESLint and TypeScript across the workspace |
 | `pnpm test` | Unit and integration tests (shared, API incl. PostgreSQL, frontend) |
 | `pnpm test:e2e` | Playwright against the real stack on 3000/3001 |

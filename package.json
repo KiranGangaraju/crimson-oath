@@ -6,6 +6,8 @@
   "scripts": {
     "predev": "node scripts/check-ports.mjs && pnpm --filter @vellum/shared build",
     "dev": "pnpm --parallel --filter @vellum/backend --filter @vellum/frontend run dev",
+    "prestart": "node scripts/check-ports.mjs",
+    "start": "pnpm --parallel --filter @vellum/backend --filter @vellum/frontend run start",
     "prebuild": "pnpm --filter @vellum/shared build",
     "build": "pnpm --filter @vellum/backend --filter @vellum/frontend run build",
     "lint": "pnpm --filter @vellum/shared build && pnpm -r run lint",
