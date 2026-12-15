@@ -32,6 +32,14 @@ export function invalidateQueries(...prefixes: string[]): void {
   notify();
 }
 
+/**
+ * Forgets every cached result without refetching (used on sign-out and session expiry, where a refetch
+ * would only produce more 401s while the page navigates away).
+ */
+export function clearQueryCache(): void {
+  cache.clear();
+}
+
 /** Writes a result directly (e.g. the response of a successful update) without refetching. */
 export function setQueryData<T>(key: string, data: T): void {
   cache.set(key, data);

@@ -16,6 +16,7 @@
     "test:e2e": "pnpm --filter @vellum/frontend run test:e2e",
     "db:migrate": "pnpm --filter @vellum/backend run db:migrate",
     "db:seed": "pnpm --filter @vellum/backend run db:seed",
+    "db:demo": "pnpm --filter @vellum/backend run db:demo --",
     "format": "prettier --write .",
     "audit": "pnpm audit --prod"
   },

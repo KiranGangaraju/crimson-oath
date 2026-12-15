@@ -1,13 +1,13 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import type { CurrentUser, Permission } from '@vellum/shared';
 import { LoadingState } from '@/components/data-display/LoadingState';
 import { ErrorState } from '@/components/data-display/ErrorState';
 import { api, onSessionExpired } from '@/lib/api/client';
 import { isApiError } from '@/lib/api/errors';
-import { invalidateQueries, setQueryData, useApiQuery } from '@/hooks/useApiQuery';
+import { clearQueryCache, setQueryData, useApiQuery } from '@/hooks/useApiQuery';
 
 interface AuthContextValue {
   user: CurrentUser;
@@ -25,8 +25,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const me = useApiQuery(ME_KEY, (signal) => api.get<CurrentUser>('/auth/me', { signal }));
 
+  // Several requests can fail at once when a session ends; redirect once and do not refetch anything.
+  const redirecting = useRef(false);
   const toLogin = useCallback(() => {
-    invalidateQueries('');
+    if (redirecting.current) return;
+    redirecting.current = true;
+    clearQueryCache();
     router.replace(`/login?next=${encodeURIComponent(pathname)}`);
   }, [router, pathname]);
 
@@ -47,7 +51,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         try {
           await api.post('/auth/logout');
         } finally {
-          invalidateQueries('');
+          redirecting.current = true;
+          clearQueryCache();
           router.replace('/login');
         }
       },

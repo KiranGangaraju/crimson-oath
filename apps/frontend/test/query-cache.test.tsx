@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { invalidateQueries, setQueryData, useApiQuery } from '@/hooks/useApiQuery';
+import { clearQueryCache, invalidateQueries, setQueryData, useApiQuery } from '@/hooks/useApiQuery';
 
 describe('useApiQuery', () => {
   it('loads, caches, and refetches only invalidated keys', async () => {
@@ -54,5 +54,16 @@ describe('useApiQuery', () => {
     const { result } = renderHook(() => useApiQuery(null, fetcher));
     expect(fetcher).not.toHaveBeenCalled();
     expect(result.current.isLoading).toBe(false);
+  });
+
+  it('clears the cache on session expiry without refetching mounted queries', async () => {
+    const fetcher = vi.fn().mockResolvedValue('secret');
+    const { result } = renderHook(() => useApiQuery('t-expiry', fetcher));
+    await waitFor(() => expect(result.current.data).toBe('secret'));
+    act(() => clearQueryCache());
+    await new Promise((r) => setTimeout(r, 20));
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    const second = renderHook(() => useApiQuery('t-expiry', vi.fn(() => new Promise(() => undefined))));
+    expect(second.result.current.data).toBeUndefined();
   });
 });

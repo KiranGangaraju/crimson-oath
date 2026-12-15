@@ -51,6 +51,7 @@ API docs (development): http://localhost:3001/api/docs. In development, emails (
 | `pnpm test` | Unit and integration tests (shared, API incl. PostgreSQL, frontend) |
 | `pnpm test:e2e` | Playwright against the real stack on 3000/3001 |
 | `pnpm db:migrate` / `pnpm db:seed` | Apply migrations / create permissions, roles, categories and the first admin |
+| `pnpm db:demo [--promote "First Last"]` | Development only: loads demo teammates, documents, projects, tasks, events, notifications and API log history; `--promote` makes that active user an Administrator. Skips if already loaded |
 | `pnpm audit` | Dependency vulnerability audit (production dependencies) |
 
 ### Tests and the test database

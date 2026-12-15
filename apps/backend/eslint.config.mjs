@@ -21,7 +21,7 @@ export default tseslint.config(
   },
   {
     // The seed is a CLI script whose console output is its user interface.
-    files: ['prisma/seed.ts'],
+    files: ['prisma/seed.ts', 'prisma/demo-data.ts'],
     rules: { 'no-console': 'off' },
   },
   {
