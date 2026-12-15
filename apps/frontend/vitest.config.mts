@@ -11,5 +11,7 @@ export default defineConfig({
     setupFiles: ['./test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'test/**/*.test.{ts,tsx}'],
     css: false,
+    // The secure channel is exercised end to end by Playwright; unit tests stub fetch with plain JSON.
+    env: { NEXT_PUBLIC_PAYLOAD_ENCRYPTION: 'off' },
   },
 });

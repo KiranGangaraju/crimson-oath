@@ -246,6 +246,7 @@ export const ERROR_CODES = {
   FILE_REJECTED: 'FILE_REJECTED',
   PAYLOAD_TOO_LARGE: 'PAYLOAD_TOO_LARGE',
   RATE_LIMITED: 'RATE_LIMITED',
+  ENCRYPTION_KEY_INVALID: 'ENCRYPTION_KEY_INVALID',
   BUSINESS_RULE: 'BUSINESS_RULE',
   INTERNAL: 'INTERNAL',
 } as const;
@@ -259,3 +260,30 @@ export const COOKIE_NAMES = {
 } as const;
 
 export const CSRF_HEADER = 'x-csrf-token';
+
+/**
+ * Application-layer payload encryption (on top of TLS). The browser and API agree on an AES-256-GCM key via
+ * ECDH P-256; the API returns the key wrapped under a server secret, and the browser echoes that token in
+ * ENCRYPTION.keyHeader. JSON bodies become { v, iv, ct } and query strings collapse into ENCRYPTION.queryParam.
+ */
+export const ENCRYPTION = {
+  version: 1,
+  keyHeader: 'x-enc-key',
+  flagHeader: 'x-enc',
+  queryParam: '_e',
+  hkdfInfo: 'vellum-payload-v1',
+  handshakePath: '/secure/handshake',
+} as const;
+
+export interface EncryptedPayload {
+  v: 1;
+  iv: string;
+  ct: string;
+}
+
+export interface HandshakeResponse {
+  publicKey: string;
+  salt: string;
+  keyToken: string;
+  expiresAt: string;
+}

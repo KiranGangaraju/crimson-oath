@@ -32,6 +32,7 @@ export class AppConfigService {
   readonly clamav: { host?: string; port: number };
   readonly swaggerEnabled: boolean;
   readonly rateLimitDisabled: boolean;
+  readonly payloadEncryption: boolean;
 
   constructor(config: ConfigService) {
     // Values were validated and defaulted by validateEnv at startup.
@@ -62,5 +63,6 @@ export class AppConfigService {
     this.clamav = { host: get('CLAMAV_HOST'), port: get('CLAMAV_PORT') };
     this.swaggerEnabled = get('SWAGGER_ENABLED');
     this.rateLimitDisabled = get('RATE_LIMIT_DISABLED');
+    this.payloadEncryption = get('PAYLOAD_ENCRYPTION');
   }
 }

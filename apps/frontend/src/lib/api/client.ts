@@ -1,6 +1,7 @@
-import { CSRF_HEADER, type PaginatedResponse } from '@vellum/shared';
+import { CSRF_HEADER, ENCRYPTION, type PaginatedResponse } from '@vellum/shared';
 import { env } from '@/config/env';
 import { ApiError } from './errors';
+import { __resetChannel, getChannel, isKeyRejected, openResponse, secureFetch } from './secure-channel';
 
 type Query = Record<string, string | number | boolean | null | undefined>;
 
@@ -37,7 +38,7 @@ export function buildUrl(path: string, query?: Query): string {
 
 async function getCsrfToken(force = false): Promise<string> {
   if (csrfToken && !force) return csrfToken;
-  csrfRequest ??= fetch(buildUrl('/auth/csrf'), { credentials: 'include' })
+  csrfRequest ??= secureFetch(buildUrl('/auth/csrf'), { credentials: 'include' })
     .then(async (response) => {
       if (!response.ok) throw await ApiError.fromResponse(response);
       const body = (await response.json()) as { data: { csrfToken: string } };
@@ -58,7 +59,7 @@ async function getCsrfToken(force = false): Promise<string> {
 export function refreshSession(): Promise<boolean> {
   refreshRequest ??= (async () => {
     const attempt = async () => {
-      const response = await fetch(buildUrl('/auth/refresh'), {
+      const response = await secureFetch(buildUrl('/auth/refresh'), {
         method: 'POST',
         credentials: 'include',
         headers: { [CSRF_HEADER]: await getCsrfToken() },
@@ -90,7 +91,7 @@ async function send(path: string, options: RequestOptions, retried: { auth?: boo
 
   let response: Response;
   try {
-    response = await fetch(buildUrl(path, options.query), {
+    response = await secureFetch(buildUrl(path, options.query), {
       method,
       headers,
       credentials: 'include',
@@ -197,24 +198,33 @@ export function uploadWithProgress<T>(
   form: FormData,
   options: { method?: 'POST' | 'PUT'; onProgress?: (fraction: number) => void; signal?: AbortSignal } = {},
 ): Promise<T> {
-  const attempt = async (retried: boolean): Promise<T> => {
+  const method = options.method ?? 'POST';
+  const url = buildUrl(path);
+  const attempt = async (retried: boolean, rekeyed = false): Promise<T> => {
     const token = await getCsrfToken();
-    const result = await new Promise<{ status: number; text: string }>((resolve, reject) => {
+    const channel = await getChannel(rekeyed);
+    const result = await new Promise<{ status: number; text: string; encrypted: string | null }>((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.open(options.method ?? 'POST', buildUrl(path));
+      xhr.open(method, url);
       xhr.withCredentials = true;
       xhr.setRequestHeader(CSRF_HEADER, token);
       xhr.setRequestHeader('Accept', 'application/json');
+      // The file itself travels as multipart over TLS; the JSON response is sealed like every other call.
+      if (channel) xhr.setRequestHeader(ENCRYPTION.keyHeader, channel.token);
       xhr.upload.onprogress = (e) => {
         if (e.lengthComputable) options.onProgress?.(e.loaded / e.total);
       };
-      xhr.onload = () => resolve({ status: xhr.status, text: xhr.responseText });
+      xhr.onload = () => resolve({ status: xhr.status, text: xhr.responseText, encrypted: xhr.getResponseHeader(ENCRYPTION.flagHeader) });
       xhr.onerror = () => reject(new ApiError(0, 'NETWORK', 'The upload failed. Check your connection and try again.'));
       xhr.onabort = () => reject(new ApiError(0, 'ABORTED', 'Upload cancelled'));
       options.signal?.addEventListener('abort', () => xhr.abort(), { once: true });
       xhr.send(form);
     });
-    const response = new Response(result.text || null, { status: result.status, headers: { 'Content-Type': 'application/json' } });
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (result.encrypted) headers[ENCRYPTION.flagHeader] = result.encrypted;
+    let response = new Response(result.text || null, { status: result.status, headers });
+    if (channel) response = await openResponse(response, channel.key, method, new URL(url).pathname);
+    if (channel && !rekeyed && (await isKeyRejected(response))) return attempt(retried, true);
     if (result.status === 401 && !retried) {
       if (await refreshSession()) return attempt(true);
       sessionExpiredHandler?.();
@@ -241,6 +251,7 @@ export async function ensureFreshSession(): Promise<void> {
 /** Testing hook: clears module state between tests. */
 export function __resetClientState(): void {
   csrfToken = null;
+  __resetChannel();
   csrfRequest = null;
   refreshRequest = null;
   inflight.clear();

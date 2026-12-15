@@ -24,3 +24,7 @@ export const ReqContext = createParamDecorator((_: unknown, ctx: ExecutionContex
   const ua = request.headers['user-agent'];
   return { ipAddress: clientIp(request), userAgent: ua ? ua.slice(0, 255) : null };
 });
+
+export const SKIP_CSRF_KEY = 'skipCsrf';
+/** Exempts a stateless, side-effect-free POST from CSRF (e.g. the encryption handshake). */
+export const SkipCsrf = () => SetMetadata(SKIP_CSRF_KEY, true);

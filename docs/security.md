@@ -19,6 +19,22 @@
 - API: Helmet (HSTS in production, `nosniff`, `frame-ancestors 'none'`, CORP same-site), 100 KB JSON body limit.
 - Frontend: nonce-based CSP per request (`script-src 'nonce-…' 'strict-dynamic'`, no inline scripts), `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, restrictive `Permissions-Policy`.
 
+## Application-layer payload encryption
+
+On top of TLS, the browser and API encrypt JSON payloads so request and response bodies are not readable in the browser's network tools, proxies that terminate TLS, or logs that capture bodies.
+
+- **Key agreement.** The browser creates an ephemeral ECDH P-256 key pair and calls `POST /secure/handshake`. Both sides derive a 256-bit AES-GCM key with HKDF-SHA256 (random salt, info `vellum-payload-v1`). In the browser every key is created **non-extractable**, so page scripts can use it but cannot read it.
+- **Stateless server.** The API does not store keys. It returns `keyToken`: the session key and its expiry (12 h), wrapped with AES-256-GCM under a key derived from `JWT_ACCESS_SECRET`. The browser sends it back in `X-Enc-Key`. Forged or expired tokens return `400 ENCRYPTION_KEY_INVALID`, and the client re-handshakes once.
+- **What is sealed.**
+  - JSON bodies become `{ v, iv, ct }`.
+  - Query strings collapse into `?_e=<iv>.<ct>`.
+  - JSON responses (errors included) come back sealed with `X-Enc: 1` and `Cache-Control: no-store`.
+  - Each message is bound as AAD to `METHOD path direction`, so ciphertext cannot be replayed against another endpoint or reflected as a response.
+  - Once a key is presented, plaintext JSON is refused.
+- **Not sealed.** File bytes in multipart uploads and file downloads or previews; they are protected by TLS only.
+- **Opt-in per request.** Clients without `X-Enc-Key` (Swagger, curl, integration tests) still use plain JSON. Set `PAYLOAD_ENCRYPTION=false` (API) or `NEXT_PUBLIC_PAYLOAD_ENCRYPTION=off` (web) to disable it.
+- **Limits.** This hides traffic from casual inspection and from intermediaries, but it does not protect against code running in the page itself: the browser must hold the key to use it. TLS and the CSP remain the primary controls.
+
 ## Authorization
 
 - RBAC: permissions → roles → users. Every endpoint declares required permissions; resource checks (document owner/share/visibility) run in services.

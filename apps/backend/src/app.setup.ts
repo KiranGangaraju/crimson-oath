@@ -3,9 +3,11 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
-import { CSRF_HEADER } from '@vellum/shared';
+import { CSRF_HEADER, ENCRYPTION } from '@vellum/shared';
 import { AppConfigService } from './config/app-config.service';
 import { createValidationPipe } from './common/pipes';
+import { PayloadCryptoService } from './security/payload-crypto.service';
+import { payloadEncryptionMiddleware } from './security/payload-encryption.middleware';
 
 /** Applies HTTP-level configuration shared by the server and integration tests. */
 export function configureApp(app: NestExpressApplication): AppConfigService {
@@ -24,14 +26,17 @@ export function configureApp(app: NestExpressApplication): AppConfigService {
     }),
   );
   app.use(cookieParser());
+  // Encrypted payloads vary per message, so validators would never match; caching is disabled for them anyway.
+  app.set('etag', false);
   app.enableCors({
     origin: [config.frontendUrl],
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
-    allowedHeaders: ['Content-Type', CSRF_HEADER, 'X-Request-Id'],
-    exposedHeaders: ['X-Request-Id', 'Content-Disposition'],
+    allowedHeaders: ['Content-Type', CSRF_HEADER, 'X-Request-Id', ENCRYPTION.keyHeader],
+    exposedHeaders: ['X-Request-Id', 'Content-Disposition', ENCRYPTION.flagHeader],
     maxAge: 600,
   });
+  if (config.payloadEncryption) app.use(payloadEncryptionMiddleware(app.get(PayloadCryptoService)));
   app.setGlobalPrefix('api');
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
   app.useGlobalPipes(createValidationPipe());

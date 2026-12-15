@@ -15,6 +15,7 @@ import { PermissionsModule } from './permissions/permissions.module';
 import { DocumentsModule } from './documents/documents.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { HealthModule } from './health/health.module';
+import { SecurityModule } from './security/security.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { CsrfGuard } from './auth/guards/csrf.guard';
 import { PermissionsGuard } from './common/guards/permissions.guard';
@@ -33,6 +34,7 @@ import { RequestContextMiddleware } from './common/middleware/request-context.mi
       }),
     }),
     DatabaseModule,
+    SecurityModule,
     StorageModule,
     NotificationsModule,
     ActivityLogsModule,

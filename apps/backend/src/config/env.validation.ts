@@ -110,6 +110,11 @@ export class EnvironmentVariables {
   @Transform(toBool)
   @IsBoolean()
   RATE_LIMIT_DISABLED = false;
+
+  /** Application-layer payload encryption on top of TLS (see docs/security.md). */
+  @Transform(toBool)
+  @IsBoolean()
+  PAYLOAD_ENCRYPTION = true;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {
