@@ -4,7 +4,7 @@ import { SceneBackdrop } from '@/components/shared/SceneBackdrop';
 
 const FEATURES = [
   { kanji: '守', title: 'Guarded', body: 'Argon2id, encrypted payloads, CSRF and rate limits.' },
-  { kanji: '絆', title: 'Together', body: 'Projects, calendars and documents shared with your team.' },
+  { kanji: '刃', title: 'Sharp', body: 'Projects, calendars and documents that cut straight to the work.' },
   { kanji: '記', title: 'Recorded', body: 'Every action and API call is logged for review.' },
 ];
 
@@ -16,14 +16,14 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       <aside className="relative hidden flex-col justify-between p-12 lg:flex">
         <Logo href="/login" />
         <div className="max-w-xl animate-rise">
-          <p lang="ja" aria-hidden className="mb-3 font-kanji text-2xl font-bold tracking-[0.3em] text-accent-text">新しい冒険</p>
-          <p className="font-display text-[52px] leading-[1.05] font-black tracking-tight text-ink">
-            Every project is
+          <p lang="ja" aria-hidden className="mb-3 font-kanji text-2xl font-bold tracking-[0.3em] text-accent-text">戦場へ</p>
+          <p className="font-display text-[64px] leading-[0.95] font-bold tracking-tight uppercase text-ink">
+            Every deadline
             <br />
-            <span className="text-gradient">a new adventure.</span>
+            <span className="text-gradient">is a battle.</span>
           </p>
           <p className="mt-5 max-w-md text-base leading-7 text-ink-2">
-            Plan with your team, keep your documents safe, and see every step of the journey in one calm workspace.
+            Rally your squad, lock down your documents and track every move on one battlefield.
           </p>
         </div>
         <ul className="stagger grid max-w-2xl grid-cols-3 gap-3">
@@ -38,7 +38,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       </aside>
       <main className="relative flex flex-col px-4 py-6 sm:px-8 lg:py-8 lg:pr-8 lg:pl-0">
         <Logo href="/login" className="lg:hidden" />
-        <div className="glow-frame mx-auto my-auto w-full max-w-[460px] animate-rise rounded-[28px] border border-line bg-surface px-6 py-9 shadow-pop sm:px-9">
+        <div className="glow-frame mx-auto my-auto w-full max-w-[460px] animate-rise blade rounded-md border border-line bg-surface px-6 py-9 shadow-pop sm:px-9">
           {children}
         </div>
       </main>

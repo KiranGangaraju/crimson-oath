@@ -25,12 +25,12 @@ export function Header({ theme, scene }: { theme: Theme; scene: Scene }) {
   const router = useRouter();
   return (
     <header className="sticky top-0 z-30 px-3 pt-3 sm:px-4 lg:pl-0">
-      <div className="flex h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-3 shadow-card sm:px-5">
+      <div className="flex h-16 items-center gap-3 rounded-lg border border-line bg-surface px-3 shadow-card sm:px-5">
         <MobileNavigation />
         <Logo className="lg:hidden" />
         <p className="hidden text-sm text-ink-2 lg:block" suppressHydrationWarning>
           {greeting()}, <span className="font-semibold text-ink">{user.firstName}</span>
-          <span aria-hidden> ✿</span>
+          <span aria-hidden className="text-accent"> ⚔</span>
         </p>
         <div className="ml-auto flex items-center gap-2 sm:gap-2.5">
           <NotificationBell />

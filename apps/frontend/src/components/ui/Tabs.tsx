@@ -47,7 +47,7 @@ export function Tabs<K extends string>({ items, value, onChange, label }: { item
               onClick={() => onChange(item.key)}
               className={cn(
                 'relative flex h-9 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 [&>svg]:size-4',
-                selected ? 'bg-accent-gradient text-white shadow-glow' : 'text-ink-3 hover:bg-accent-soft hover:text-ink',
+                selected ? 'blade-sm bg-accent-gradient text-white' : 'text-ink-3 hover:bg-accent-soft hover:text-ink',
               )}
             >
               {item.icon}

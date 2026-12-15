@@ -1,20 +1,20 @@
 import Link from 'next/link';
 import { cn } from '@/lib/cn';
 
-/** Wordmark: a five-petal crest in a glowing gradient disc beside a rounded display name. */
+/** Wordmark: two crossed blades on a blood-red blade-cut tile beside a condensed uppercase name. */
 export function Logo({ className, href = '/dashboard' }: { className?: string; href?: string }) {
   return (
     <Link href={href} className={cn('group inline-flex items-center gap-2.5 rounded-md text-ink', className)} aria-label="Vellum home">
-      <span className="relative flex size-9 items-center justify-center rounded-xl bg-accent-gradient shadow-glow transition-transform duration-500 ease-[var(--ease-spring)] group-hover:rotate-[72deg]">
-        <svg viewBox="-12 -12 24 24" className="size-6" aria-hidden>
-          {[0, 72, 144, 216, 288].map((deg) => (
-            <ellipse key={deg} cx="0" cy="-5.4" rx="3.6" ry="5.6" transform={`rotate(${deg})`} className="fill-white/90" />
-          ))}
-          <circle r="2.2" className="fill-accent" />
+      <span className="blade-sm relative flex size-9 items-center justify-center bg-accent-gradient shadow-glow">
+        <svg viewBox="0 0 24 24" className="size-6 transition-transform duration-500 group-hover:rotate-90" aria-hidden>
+          <path d="M4 3 L 15 14 L 14 15 L 3 4 Z" className="fill-white" />
+          <path d="M14 15 l3 3 l-1 1 l-3 -3 Z M16 13 l3 3 l-1.6 1.6 l-3 -3 Z" className="fill-white/80" />
+          <path d="M20 3 L 9 14 L 10 15 L 21 4 Z" className="fill-white" />
+          <path d="M10 15 l-3 3 l1 1 l3 -3 Z M8 13 l-3 3 l1.6 1.6 l3 -3 Z" className="fill-white/80" />
         </svg>
       </span>
-      <span className="font-display text-[22px] leading-none font-black tracking-tight">
-        Vellum<span className="text-gradient">.</span>
+      <span className="font-display text-[24px] leading-none font-bold tracking-[0.08em] uppercase">
+        Vellum<span className="text-accent">.</span>
       </span>
     </Link>
   );

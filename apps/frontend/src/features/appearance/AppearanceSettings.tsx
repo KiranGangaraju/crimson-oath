@@ -17,7 +17,7 @@ const subscribeScene = (callback: () => void) => {
 
 /** Scenery and personal wallpaper. Both live in this browser only; nothing is uploaded. */
 export function AppearanceSettings() {
-  const scene = useSyncExternalStore(subscribeScene, currentScene, () => 'sakura' as Scene);
+  const scene = useSyncExternalStore(subscribeScene, currentScene, () => 'bloodmoon' as Scene);
   const wallpaper = useSyncExternalStore(wallpaperStore.subscribe, wallpaperStore.get, wallpaperStore.getServer);
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -68,7 +68,7 @@ export function AppearanceSettings() {
       <section aria-labelledby="wallpaper-heading">
         <h2 id="wallpaper-heading" className="font-display text-lg font-bold">Your own wallpaper</h2>
         <p className="mt-1 max-w-xl text-sm text-ink-3">
-          Use any image you like (a favourite anime still, a photo of your hometown…) behind the app. It is resized and kept in this
+          Use any image you like (a favourite battle scene, your own artwork…) behind the app. It is resized and kept in this
           browser only, never uploaded to the server.
         </p>
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">

@@ -6,17 +6,17 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'link
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'sheen bg-accent-gradient text-white shadow-glow hover:brightness-110 hover:-translate-y-px',
+  primary: 'blade-sm sheen bg-accent-gradient text-white uppercase tracking-[0.08em] hover:brightness-125 hover:-translate-y-px',
   secondary: 'bg-surface text-ink border border-line-strong shadow-card hover:border-accent/50 hover:text-accent-text',
   ghost: 'text-ink-2 hover:bg-accent-soft hover:text-ink',
-  danger: 'bg-danger text-white hover:brightness-110 shadow-card dark:text-canvas',
+  danger: 'blade-sm bg-danger text-white uppercase tracking-[0.08em] hover:brightness-110 dark:text-canvas',
   link: 'text-accent-text underline-offset-4 hover:underline px-0 h-auto',
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3.5 text-[13px] gap-1.5 rounded-full',
-  md: 'h-10 px-5 text-sm gap-2 rounded-full',
-  lg: 'h-12 px-6 text-[15px] gap-2 rounded-full',
+  sm: 'h-8 px-3.5 text-[13px] gap-1.5 rounded-sm',
+  md: 'h-10 px-5 text-sm gap-2 rounded-sm',
+  lg: 'h-12 px-6 text-[15px] gap-2 rounded-sm',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

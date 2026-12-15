@@ -37,10 +37,10 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                       onClick={onNavigate}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'group relative flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-all duration-200',
+                        'group relative flex h-10 items-center gap-3 rounded-md px-3 text-sm font-semibold tracking-wide uppercase transition-all duration-200',
                         active
-                          ? 'bg-accent-gradient text-white shadow-glow'
-                          : 'text-ink-2 hover:translate-x-0.5 hover:bg-accent-soft hover:text-ink',
+                          ? 'blade-sm bg-accent-gradient text-white shadow-glow'
+                          : 'text-ink-2 hover:translate-x-1 hover:bg-accent-soft hover:text-ink',
                       )}
                     >
                       <span
@@ -67,12 +67,12 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 export function Sidebar() {
   return (
     <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 p-3 lg:block">
-      <div className="glow-frame flex h-full flex-col overflow-y-auto rounded-3xl border border-line bg-surface px-4 py-6 shadow-card">
+      <div className="glow-frame flex h-full flex-col overflow-y-auto rounded-lg border border-line bg-surface px-4 py-6 shadow-card">
         <Logo className="mb-9 px-2" />
         <NavLinks />
         <div className="halftone relative mt-auto overflow-hidden rounded-2xl border border-line bg-surface-2 p-4">
-          <p lang="ja" className="font-kanji text-lg font-bold text-accent-text">今日も頑張ろう</p>
-          <p className="mt-1 text-xs leading-5 text-ink-3">“Let’s give it our best today too.” Files are scanned, verified and kept private.</p>
+          <p lang="ja" className="font-kanji text-xl font-black text-accent-text">覚悟を決めろ</p>
+          <p className="mt-1 text-xs leading-5 text-ink-3">“Steel your resolve.” Every file is scanned, verified and locked away.</p>
         </div>
       </div>
     </aside>

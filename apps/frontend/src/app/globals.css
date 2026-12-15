@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
 /*
- * Vellum design tokens: "Sakura Dawn / Moonlit Night".
- * An original anime-inspired landscape sits behind translucent glass surfaces. Components consume semantic roles
- * only (bg-surface, text-ink-2, border-line …), so light, dark, system and the four scenes swap in one place.
- * Every colour token is light-dark(light, dark): switching theme only flips color-scheme.
+ * Vellum design tokens: "Blood Moon".
+ * A battle-anime battlefield (blood moon, scorched ridges, ash and embers, sword slashes) sits behind lacquered glass.
+ * Components consume semantic roles only (bg-surface, text-ink-2, border-line …), so light, dark and the four scenes
+ * swap in one place. Every colour token is light-dark(light, dark): switching theme only flips color-scheme.
  */
 
 @custom-variant dark {
@@ -31,74 +31,76 @@
 }
 
 :root {
-  /* Surfaces: translucent so the scene glows through; text contrast is checked against the opaque fallback. */
-  --canvas: light-dark(#fbf4f8, #060918);
-  --surface: light-dark(rgb(255 255 255 / 0.86), rgb(15 19 44 / 0.82));
-  --surface-solid: light-dark(#fffafd, #0f132c);
-  --surface-2: light-dark(rgb(253 247 251 / 0.92), rgb(22 27 58 / 0.88));
-  --sunken: light-dark(rgb(243 233 244 / 0.72), rgb(7 10 28 / 0.62));
-  --ink: light-dark(#1d1530, #edf0ff);
-  --ink-2: light-dark(#4a3f60, #b8c0e6);
-  --ink-3: light-dark(#695f80, #8d96c0);
-  --line: light-dark(rgb(118 84 152 / 0.16), rgb(140 168 255 / 0.15));
-  --line-strong: light-dark(rgb(118 84 152 / 0.3), rgb(140 168 255 / 0.28));
-  --danger: light-dark(#c0263d, #ff8b9a);
-  --danger-soft: light-dark(rgb(232 60 90 / 0.12), rgb(255 110 130 / 0.14));
-  --success: light-dark(#157a4a, #6ee7a8);
-  --success-soft: light-dark(rgb(30 160 100 / 0.12), rgb(80 230 160 / 0.13));
-  --warning: light-dark(#9a5a00, #ffcc66);
-  --warning-soft: light-dark(rgb(240 160 20 / 0.14), rgb(255 200 90 / 0.13));
-  --info: light-dark(#2156a8, #8cc2ff);
-  --info-soft: light-dark(rgb(50 120 230 / 0.12), rgb(120 180 255 / 0.13));
-  --overlay: light-dark(rgb(40 20 60 / 0.38), rgb(2 4 14 / 0.66));
-  --shadow-soft: light-dark(rgb(90 40 110 / 0.07), rgb(0 0 0 / 0.4));
-  --shadow-strong: light-dark(rgb(90 40 110 / 0.22), rgb(0 0 0 / 0.6));
-  --veil: light-dark(rgb(255 250 253 / 0.28), rgb(4 6 20 / 0.42));
+  /* Surfaces: dark lacquer by night, bone parchment by day. Translucent so the battlefield shows through. */
+  --canvas: light-dark(#e9e2d9, #070305);
+  --surface: light-dark(rgb(249 245 239 / 0.88), rgb(18 8 11 / 0.84));
+  --surface-solid: light-dark(#f6f1e9, #12080b);
+  --surface-2: light-dark(rgb(243 236 228 / 0.93), rgb(27 11 15 / 0.9));
+  --sunken: light-dark(rgb(224 214 203 / 0.72), rgb(6 2 4 / 0.7));
+  --ink: light-dark(#140b0b, #f4ebe8);
+  --ink-2: light-dark(#3b2b29, #cdb6b1);
+  --ink-3: light-dark(#665250, #9d8580);
+  --line: light-dark(rgb(70 20 20 / 0.16), rgb(255 70 70 / 0.14));
+  --line-strong: light-dark(rgb(70 20 20 / 0.32), rgb(255 80 80 / 0.28));
+  --danger: light-dark(#a3001a, #ff6b78);
+  --danger-soft: light-dark(rgb(163 0 26 / 0.1), rgb(255 80 100 / 0.15));
+  --success: light-dark(#1f6b3a, #5fe39a);
+  --success-soft: light-dark(rgb(30 120 60 / 0.12), rgb(80 230 150 / 0.13));
+  --warning: light-dark(#8a5200, #ffc057);
+  --warning-soft: light-dark(rgb(200 120 0 / 0.14), rgb(255 190 80 / 0.13));
+  --info: light-dark(#244f8f, #8cbcff);
+  --info-soft: light-dark(rgb(40 90 170 / 0.12), rgb(120 170 255 / 0.13));
+  --overlay: light-dark(rgb(20 8 8 / 0.5), rgb(0 0 0 / 0.75));
+  --shadow-soft: light-dark(rgb(40 10 10 / 0.1), rgb(0 0 0 / 0.5));
+  --shadow-strong: light-dark(rgb(40 10 10 / 0.28), rgb(0 0 0 / 0.75));
+  --veil: light-dark(rgb(240 232 222 / 0.3), rgb(5 1 3 / 0.45));
 
-  /* Default scene: sakura. Accent family follows the scene. */
-  --accent: light-dark(#d6336c, #5cb8ff);
-  --accent-hover: light-dark(#bd2a5d, #82caff);
-  --accent-2: light-dark(#8b5cf6, #a78bfa);
-  --accent-ink: light-dark(#ffffff, #050817);
-  --accent-soft: light-dark(rgb(236 72 153 / 0.12), rgb(92 184 255 / 0.14));
-  --accent-text: light-dark(#b4235a, #8fd0ff);
-  --glow: light-dark(rgb(236 72 153 / 0.28), rgb(92 184 255 / 0.4));
+  /* Default scene: blood moon. Accent family follows the scene. */
+  --accent: light-dark(#b0001b, #ff2238);
+  --accent-hover: light-dark(#8c0015, #ff4a5c);
+  --accent-2: light-dark(#3d000b, #7a0010);
+  --accent-ink: #ffffff;
+  --accent-soft: light-dark(rgb(176 0 27 / 0.1), rgb(255 34 56 / 0.16));
+  --accent-text: light-dark(#9a0018, #ff5c6c);
+  --glow: light-dark(rgb(176 0 27 / 0.32), rgb(255 30 50 / 0.5));
   --focus: var(--accent);
 
-  /* Scene layers. */
-  --sky-top: light-dark(#ffd9e6, #050818);
-  --sky-mid: light-dark(#ffe8de, #0d1440);
-  --sky-low: light-dark(#fff6e8, #23245e);
-  --orb: light-dark(#fff1c9, #f5f3e4);
-  --orb-glow: light-dark(rgb(255 190 150 / 0.55), rgb(200 220 255 / 0.32));
-  --crater: light-dark(transparent, rgb(190 196 220 / 0.55));
-  --star: light-dark(transparent, #ffffff);
-  --cloud: light-dark(rgb(255 255 255 / 0.75), rgb(110 90 220 / 0.22));
-  --aurora: light-dark(transparent, rgb(80 220 200 / 0.18));
-  --mtn-1: light-dark(#e9c6dd, #1f2a66);
-  --snow: light-dark(#ffffff, #c7d3ff);
-  --mtn-2: light-dark(#d59fc4, #18205a);
-  --mtn-3: light-dark(#b07aa8, #121a48);
-  --mtn-4: light-dark(#7d5a8f, #0b1134);
-  --mist: light-dark(rgb(255 240 246 / 0.7), rgb(60 80 180 / 0.18));
-  --torii: light-dark(#d2384f, #ff5a76);
-  --branch: light-dark(#5b3a4f, #1b1f45);
-  --blossom: light-dark(#ffb7cf, #ff9ec4);
-  --blossom-core: light-dark(#e0507f, #ffe0ee);
-  --petal: light-dark(#ffc1d6, transparent);
-  --firefly: light-dark(transparent, #c7f9ff);
+  /* Battlefield layers. */
+  --sky-top: light-dark(#d6ccc2, #040102);
+  --sky-mid: light-dark(#e3cfc0, #1a0306);
+  --sky-low: light-dark(#e9b9a2, #520a10);
+  --orb: light-dark(#b3121b, #d4141f);
+  --orb-glow: light-dark(rgb(190 20 20 / 0.38), rgb(255 20 30 / 0.5));
+  --crater: light-dark(rgb(90 0 0 / 0.35), rgb(70 0 4 / 0.6));
+  --star: light-dark(transparent, rgb(255 190 190 / 0.8));
+  --cloud: light-dark(rgb(90 70 65 / 0.3), rgb(140 10 22 / 0.28));
+  --aurora: light-dark(rgb(150 20 20 / 0.12), rgb(200 0 20 / 0.22));
+  --mtn-1: light-dark(#9c918a, #2c0a0e);
+  --snow: light-dark(#f1ece6, #6e1219);
+  --mtn-2: light-dark(#6e625e, #1d0609);
+  --mtn-3: light-dark(#443836, #120305);
+  --mtn-4: light-dark(#1b1111, #060102);
+  --mist: light-dark(rgb(235 222 210 / 0.6), rgb(150 0 20 / 0.2));
+  --torii: light-dark(#7a0000, #a3000f);
+  --branch: light-dark(#160c0c, #0b0204);
+  --blossom: light-dark(#a3001a, #e0142a);
+  --blossom-core: light-dark(#2b0005, #ff9a6a);
+  --slash: light-dark(rgb(120 0 15 / 0.45), rgb(255 50 60 / 0.6));
+  --blood: light-dark(#7d0011, #8f0714);
+  --petal: light-dark(rgb(60 48 46 / 0.75), transparent);
+  --firefly: light-dark(transparent, #ff6a2a);
 
-  /* Charts: categorical slots validated (dataviz validator) on #fffafd and #0f132c. */
+  /* Charts: categorical slots validated (dataviz validator) on #f6f1e9 and #12080b. */
   --chart-1: light-dark(#257de0, #4a9bf0);
   --chart-2: light-dark(#e3562d, #f0703c);
   --chart-3: light-dark(#0f9f80, #19b892);
   --chart-4: light-dark(#c98a00, #c28c0c);
   --chart-bar: var(--accent);
-  --chart-grid: light-dark(rgb(118 84 152 / 0.12), rgb(140 168 255 / 0.1));
-  --chart-axis: light-dark(rgb(118 84 152 / 0.3), rgb(140 168 255 / 0.26));
+  --chart-grid: light-dark(rgb(70 20 20 / 0.12), rgb(255 80 80 / 0.1));
+  --chart-axis: light-dark(rgb(70 20 20 / 0.3), rgb(255 80 80 / 0.26));
 
   /* Accent palette for projects and calendar events (ACCENT_COLORS in @vellum/shared). */
-  --tone-sakura: light-dark(#db2777, #f472b6);
+  --tone-sakura: light-dark(#be185d, #f472b6);
   --tone-ocean: light-dark(#0369a1, #38bdf8);
   --tone-forest: light-dark(#15803d, #4ade80);
   --tone-sunset: light-dark(#c2410c, #fb923c);
@@ -109,76 +111,89 @@
 }
 
 /* ─── Scenes ─────────────────────────────────────────────────────────────────
- * data-scene on <html>. Each changes the sky, mountains and accent family; layout and contrast rules stay put. */
-[data-scene='forest'] {
-  --accent: light-dark(#0f8a5f, #4ee6a6);
-  --accent-hover: light-dark(#0b7350, #78f0bd);
-  --accent-2: light-dark(#0ea5a5, #67e8f9);
-  --accent-soft: light-dark(rgb(16 160 110 / 0.12), rgb(78 230 166 / 0.13));
-  --accent-text: light-dark(#0b6e4c, #7ff0c0);
-  --glow: light-dark(rgb(16 160 110 / 0.26), rgb(78 230 166 / 0.36));
-  --sky-top: light-dark(#d8f3e8, #03120f);
-  --sky-mid: light-dark(#ecf8e6, #08261f);
-  --sky-low: light-dark(#fbf8e4, #0f3a2e);
-  --orb-glow: light-dark(rgb(250 230 140 / 0.5), rgb(160 255 220 / 0.26));
-  --cloud: light-dark(rgb(255 255 255 / 0.7), rgb(60 200 150 / 0.14));
-  --aurora: light-dark(transparent, rgb(120 255 190 / 0.2));
-  --mtn-1: light-dark(#b9dcc6, #14463a);
-  --mtn-2: light-dark(#8cc3a1, #0f3a30);
-  --mtn-3: light-dark(#5d9c79, #0a2e26);
-  --mtn-4: light-dark(#2f6b50, #05201a);
-  --mist: light-dark(rgb(240 255 248 / 0.65), rgb(60 200 150 / 0.14));
-  --blossom: light-dark(#b8f0c8, #9cf5c8);
-  --blossom-core: light-dark(#2f9e65, #e6fff2);
-  --petal: light-dark(#a7e3b8, transparent);
-  --firefly: light-dark(transparent, #e6ff9c);
+ * data-scene on <html>. Each recolours the battlefield and the accent family; layout and contrast rules stay put. */
+[data-scene='inferno'] {
+  --accent: light-dark(#b83a00, #ff6a1a);
+  --accent-hover: light-dark(#962f00, #ff8840);
+  --accent-2: light-dark(#5c1400, #a01800);
+  --accent-soft: light-dark(rgb(184 58 0 / 0.11), rgb(255 106 26 / 0.16));
+  --accent-text: light-dark(#9c3100, #ff8a4c);
+  --glow: light-dark(rgb(184 58 0 / 0.3), rgb(255 100 20 / 0.5));
+  --sky-top: light-dark(#d9c8b8, #080200);
+  --sky-mid: light-dark(#e6c3a3, #2a0a00);
+  --sky-low: light-dark(#eea877, #6e1e00);
+  --orb: light-dark(#d9480f, #ff7a1a);
+  --orb-glow: light-dark(rgb(230 90 20 / 0.4), rgb(255 110 20 / 0.5));
+  --cloud: light-dark(rgb(100 70 50 / 0.3), rgb(200 60 0 / 0.25));
+  --aurora: light-dark(rgb(200 80 0 / 0.12), rgb(255 80 0 / 0.2));
+  --mtn-1: light-dark(#a08a78, #3a1206);
+  --snow: light-dark(#f3e9df, #8a2a08);
+  --mtn-2: light-dark(#73604f, #260b03);
+  --mtn-3: light-dark(#463629, #170602);
+  --mtn-4: light-dark(#1c120b, #080200);
+  --mist: light-dark(rgb(240 220 200 / 0.55), rgb(220 70 0 / 0.18));
+  --torii: light-dark(#7a2000, #c43a00);
+  --blossom: light-dark(#b83a00, #ff7a1a);
+  --slash: light-dark(rgb(150 50 0 / 0.45), rgb(255 120 40 / 0.6));
+  --firefly: light-dark(transparent, #ffb020);
 }
-[data-scene='ocean'] {
-  --accent: light-dark(#0b6fc2, #4fd1ff);
-  --accent-hover: light-dark(#095ca1, #7cdcff);
-  --accent-2: light-dark(#4f46e5, #818cf8);
-  --accent-soft: light-dark(rgb(20 120 220 / 0.12), rgb(79 209 255 / 0.14));
-  --accent-text: light-dark(#0a5da3, #8ae2ff);
-  --glow: light-dark(rgb(20 120 220 / 0.26), rgb(79 209 255 / 0.4));
-  --sky-top: light-dark(#cfe9ff, #020b1c);
-  --sky-mid: light-dark(#e6f4ff, #062043);
-  --sky-low: light-dark(#fff7ea, #0b3866);
-  --orb-glow: light-dark(rgb(255 210 150 / 0.5), rgb(150 210 255 / 0.3));
-  --cloud: light-dark(rgb(255 255 255 / 0.8), rgb(80 160 255 / 0.16));
-  --aurora: light-dark(transparent, rgb(80 200 255 / 0.18));
-  --mtn-1: light-dark(#a9d2f2, #12386a);
-  --mtn-2: light-dark(#6fb0e0, #0d2d58);
-  --mtn-3: light-dark(#3d86c2, #082246);
-  --mtn-4: light-dark(#1d5a92, #041733);
-  --mist: light-dark(rgb(240 250 255 / 0.7), rgb(80 160 255 / 0.15));
-  --blossom: light-dark(#bfe4ff, #a5dcff);
-  --blossom-core: light-dark(#2f86d4, #e8f6ff);
-  --petal: light-dark(#cdeaff, transparent);
-  --firefly: light-dark(transparent, #b8f1ff);
+[data-scene='shadow'] {
+  --accent: light-dark(#5b21b6, #8b5cff);
+  --accent-hover: light-dark(#4c1d95, #a283ff);
+  --accent-2: light-dark(#1e0a4a, #3a0ca3);
+  --accent-soft: light-dark(rgb(91 33 182 / 0.11), rgb(139 92 255 / 0.17));
+  --accent-text: light-dark(#4c1d95, #b39bff);
+  --glow: light-dark(rgb(91 33 182 / 0.3), rgb(130 80 255 / 0.55));
+  --sky-top: light-dark(#cfcbd6, #020108);
+  --sky-mid: light-dark(#d8d0e2, #0d0626);
+  --sky-low: light-dark(#c9bbe0, #24104f);
+  --orb: light-dark(#4c1d95, #c6b5ff);
+  --orb-glow: light-dark(rgb(90 40 180 / 0.35), rgb(140 90 255 / 0.5));
+  --crater: light-dark(rgb(30 10 70 / 0.35), rgb(80 50 160 / 0.5));
+  --star: light-dark(transparent, rgb(210 200 255 / 0.85));
+  --cloud: light-dark(rgb(70 60 90 / 0.28), rgb(90 40 200 / 0.25));
+  --aurora: light-dark(rgb(90 40 180 / 0.12), rgb(110 60 255 / 0.24));
+  --mtn-1: light-dark(#8f8a9e, #160b33);
+  --snow: light-dark(#efedf4, #4b2a99);
+  --mtn-2: light-dark(#625b75, #100726);
+  --mtn-3: light-dark(#3a344a, #0a0419);
+  --mtn-4: light-dark(#14101d, #03010a);
+  --mist: light-dark(rgb(225 220 235 / 0.55), rgb(100 50 255 / 0.18));
+  --torii: light-dark(#2e1065, #5b21b6);
+  --blossom: light-dark(#5b21b6, #8b5cff);
+  --blossom-core: light-dark(#14052e, #e4dcff);
+  --slash: light-dark(rgb(70 30 150 / 0.45), rgb(150 110 255 / 0.65));
+  --blood: light-dark(#2e1065, #3b1180);
+  --firefly: light-dark(transparent, #9d7bff);
 }
-[data-scene='sunset'] {
-  --accent: light-dark(#d9480f, #ff9b5c);
-  --accent-hover: light-dark(#bb3d0c, #ffb27f);
-  --accent-2: light-dark(#db2777, #f472b6);
-  --accent-soft: light-dark(rgb(230 90 30 / 0.12), rgb(255 155 92 / 0.14));
-  --accent-text: light-dark(#b23c0c, #ffb98a);
-  --glow: light-dark(rgb(230 90 30 / 0.26), rgb(255 155 92 / 0.38));
-  --sky-top: light-dark(#ffd0b0, #140616);
-  --sky-mid: light-dark(#ffb9a0, #3a0e2c);
-  --sky-low: light-dark(#ffe6b5, #6b1f35);
-  --orb: light-dark(#fff0b0, #ffe9d0);
-  --orb-glow: light-dark(rgb(255 150 80 / 0.6), rgb(255 140 120 / 0.32));
-  --cloud: light-dark(rgb(255 230 220 / 0.7), rgb(255 100 140 / 0.14));
-  --aurora: light-dark(transparent, rgb(255 120 160 / 0.16));
-  --mtn-1: light-dark(#f0a58f, #4a1636);
-  --mtn-2: light-dark(#d77a76, #3a102c);
-  --mtn-3: light-dark(#a75566, #2b0b22);
-  --mtn-4: light-dark(#6b3350, #1a0616);
-  --mist: light-dark(rgb(255 230 215 / 0.6), rgb(255 100 140 / 0.14));
-  --blossom: light-dark(#ffc9a8, #ffb3a0);
-  --blossom-core: light-dark(#e0602f, #fff0e0);
-  --petal: light-dark(#ffcfb0, transparent);
-  --firefly: light-dark(transparent, #ffd9a0);
+[data-scene='steel'] {
+  --accent: light-dark(#0f5f86, #38c6ff);
+  --accent-hover: light-dark(#0b4c6b, #6ad5ff);
+  --accent-2: light-dark(#0a1f33, #0b3b66);
+  --accent-soft: light-dark(rgb(15 95 134 / 0.11), rgb(56 198 255 / 0.15));
+  --accent-text: light-dark(#0b5274, #7fd8ff);
+  --glow: light-dark(rgb(15 95 134 / 0.3), rgb(56 198 255 / 0.5));
+  --sky-top: light-dark(#c7ccd1, #010306);
+  --sky-mid: light-dark(#d3d8dc, #07121d);
+  --sky-low: light-dark(#b9c4cd, #12263a);
+  --orb: light-dark(#e8eef2, #dbe7f0);
+  --orb-glow: light-dark(rgb(120 150 180 / 0.35), rgb(120 190 255 / 0.35));
+  --crater: light-dark(rgb(90 110 130 / 0.35), rgb(120 140 160 / 0.5));
+  --star: light-dark(transparent, rgb(210 230 255 / 0.8));
+  --cloud: light-dark(rgb(70 80 90 / 0.35), rgb(40 90 140 / 0.3));
+  --aurora: light-dark(rgb(40 90 140 / 0.1), rgb(60 180 255 / 0.18));
+  --mtn-1: light-dark(#8a949c, #13212e);
+  --snow: light-dark(#f4f7f9, #5a7d99);
+  --mtn-2: light-dark(#5d6870, #0d1823);
+  --mtn-3: light-dark(#363f46, #081018);
+  --mtn-4: light-dark(#12171b, #02050a);
+  --mist: light-dark(rgb(220 228 235 / 0.55), rgb(60 160 255 / 0.14));
+  --torii: light-dark(#1c2a36, #1f4a6e);
+  --blossom: light-dark(#0f5f86, #38c6ff);
+  --blossom-core: light-dark(#06141f, #e0f6ff);
+  --slash: light-dark(rgb(20 70 110 / 0.45), rgb(120 220 255 / 0.65));
+  --blood: light-dark(#1c2a36, #12324f);
+  --firefly: light-dark(transparent, #8fe3ff);
 }
 
 @theme inline {
@@ -226,16 +241,18 @@
   --color-tone-slate: var(--tone-slate);
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-zen), 'Yu Gothic', 'Hiragino Sans', ui-rounded, system-ui, sans-serif;
+  --font-display: var(--font-oswald), 'Arial Narrow', Impact, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', monospace;
-  --font-kanji: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', var(--font-zen), serif;
+  --font-kanji: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
   --font-chart: system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --radius-xs: 6px;
-  --radius-sm: 9px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
 
   --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 8px 24px -12px var(--shadow-strong), 0 1px 2px var(--shadow-soft);
   --shadow-pop: 0 24px 60px -16px var(--shadow-strong), 0 2px 8px var(--shadow-soft);
@@ -279,6 +296,20 @@
 @keyframes firefly {
   0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.15; }
   50% { transform: translate3d(var(--fx, 30px), var(--fy, -40px), 0); opacity: 1; }
+}
+@keyframes ember-rise {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--fx, 30px), -85vh, 0) scale(0.3); opacity: 0; }
+}
+@keyframes slash-in {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  20% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
 }
 @keyframes twinkle {
   0%, 100% { opacity: 0.35; }
@@ -370,6 +401,20 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
+  }
+  /** Angular blade cut on the top-right and bottom-left corners. */
+  .blade {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .blade-sm {
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  }
+  /** A red slash line under headings. */
+  .slash-underline {
+    background-image: linear-gradient(100deg, transparent 0 2%, var(--accent) 2% 70%, transparent 70%);
+    background-size: 100% 3px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
   }
   /** Manga speed lines radiating from the right. */
   .speed-lines {

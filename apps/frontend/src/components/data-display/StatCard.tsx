@@ -9,13 +9,13 @@ export function StatCard({ label, value, hint, icon, loading }: { label: string;
       <div className="relative flex items-center justify-between">
         <h3 className="text-[13px] font-semibold text-ink-2">{label}</h3>
         {icon && (
-          <span className="flex size-9 items-center justify-center rounded-xl bg-accent-gradient text-white shadow-glow [&>svg]:size-4">{icon}</span>
+          <span className="blade-sm flex size-9 items-center justify-center bg-accent-gradient text-white shadow-glow [&>svg]:size-4">{icon}</span>
         )}
       </div>
       {loading ? (
         <Skeleton className="mt-3 h-9 w-24" />
       ) : (
-        <p className="relative mt-3 font-display text-[34px] leading-10 font-black tracking-tight text-ink">{value}</p>
+        <p className="relative mt-3 font-display text-[38px] leading-10 font-bold tracking-tight text-ink">{value}</p>
       )}
       {hint && !loading && <p className="relative mt-1 text-[13px] text-ink-3">{hint}</p>}
     </section>

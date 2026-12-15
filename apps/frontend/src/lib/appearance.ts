@@ -1,9 +1,9 @@
 /** Appearance preferences that only the browser needs: scene (cookie, so the server renders it) and wallpaper. */
 export const SCENES = [
-  { value: 'sakura', label: 'Sakura dawn', hint: 'Cherry blossoms over violet peaks' },
-  { value: 'forest', label: 'Spirit forest', hint: 'Emerald hills and fireflies' },
-  { value: 'ocean', label: 'Sky harbour', hint: 'Blue ridges above the sea' },
-  { value: 'sunset', label: 'Ember sunset', hint: 'Warm dusk over the valley' },
+  { value: 'bloodmoon', label: 'Blood moon', hint: 'Crimson moon over a scorched battlefield' },
+  { value: 'inferno', label: 'Inferno', hint: 'Burning ridges and rising embers' },
+  { value: 'shadow', label: 'Shadow monarch', hint: 'Violet void and shadow soldiers' },
+  { value: 'steel', label: 'Steel storm', hint: 'Cold blades under a storm sky' },
 ] as const;
 export type Scene = (typeof SCENES)[number]['value'];
 export const SCENE_COOKIE = 'vellum_scene';

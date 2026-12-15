@@ -7,5 +7,5 @@ export function applyScene(scene: Scene): void {
 }
 
 export function currentScene(): Scene {
-  return (document.documentElement.dataset.scene as Scene | undefined) ?? 'sakura';
+  return (document.documentElement.dataset.scene as Scene | undefined) ?? 'bloodmoon';
 }

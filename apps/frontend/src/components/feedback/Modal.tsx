@@ -51,8 +51,8 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       className={cn(
         'border border-line bg-surface-2 p-0 text-ink shadow-pop ring-1 ring-glow backdrop:animate-fade-in open:flex open:flex-col',
         drawer
-          ? 'm-0 ml-auto h-dvh max-h-dvh w-full max-w-lg animate-slide-in rounded-none rounded-l-[28px]'
-          : cn('m-auto max-h-[min(90dvh,860px)] w-[calc(100%-2rem)] animate-pop rounded-[28px]', WIDTHS[size]),
+          ? 'm-0 ml-auto h-dvh max-h-dvh w-full max-w-lg animate-slide-in rounded-none'
+          : cn('m-auto max-h-[min(90dvh,860px)] w-[calc(100%-2rem)] animate-pop rounded-md', WIDTHS[size]),
       )}
     >
       {open && (
