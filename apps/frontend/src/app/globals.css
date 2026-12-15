@@ -362,6 +362,19 @@
   :where([aria-disabled='true']) {
     cursor: not-allowed;
   }
+  /* Native dropdown lists take the theme's surface and ink instead of the system's plain list. */
+  select option,
+  select optgroup {
+    background-color: var(--surface-solid);
+    color: var(--ink);
+  }
+  select option:checked {
+    background-color: var(--accent);
+    color: #fff;
+  }
+  select option:disabled {
+    color: var(--ink-3);
+  }
   input[type='date']::-webkit-calendar-picker-indicator,
   input[type='datetime-local']::-webkit-calendar-picker-indicator,
   input[type='time']::-webkit-calendar-picker-indicator {

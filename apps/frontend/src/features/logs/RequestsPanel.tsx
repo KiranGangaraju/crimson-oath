@@ -14,8 +14,8 @@ import { ErrorState } from '@/components/data-display/ErrorState';
 import { FilterPanel } from '@/components/data-display/FilterPanel';
 import { SearchBar } from '@/components/data-display/SearchBar';
 import { Avatar } from '@/components/ui/Avatar';
+import { DatePicker } from '@/components/ui/DatePicker';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { Pagination } from '@/components/ui/Pagination';
 import { Select } from '@/components/ui/Select';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -189,8 +189,8 @@ export function RequestsPanel() {
         />
         <label className="flex items-center gap-2 text-[13px] text-ink-3">
           From
-          <Input
-            type="datetime-local"
+          <DatePicker
+            withTime
             value={state.from}
             max={state.to || undefined}
             onChange={(e) => update({ from: e.target.value })}
@@ -201,8 +201,8 @@ export function RequestsPanel() {
         </label>
         <label className="flex items-center gap-2 text-[13px] text-ink-3">
           To
-          <Input
-            type="datetime-local"
+          <DatePicker
+            withTime
             value={state.to}
             min={state.from || undefined}
             onChange={(e) => update({ to: e.target.value })}

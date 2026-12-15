@@ -2,7 +2,13 @@
 
 import { Check } from 'lucide-react';
 import { useCallback } from 'react';
-import { Controller, FormProvider, useFormContext, useWatch, type UseFormReturn } from 'react-hook-form';
+import {
+  Controller,
+  FormProvider,
+  useFormContext,
+  useWatch,
+  type UseFormReturn,
+} from 'react-hook-form';
 import {
   ACCENT_COLOR_LABELS,
   ACCENT_COLORS,
@@ -16,18 +22,32 @@ import {
   type EventFormInput,
   type EventPayload,
 } from '@vellum/shared';
-import { FormError, FormField, FormInput, FormRadio, FormSelect, FormTextarea } from '@/components/forms';
+import {
+  FormError,
+  FormField,
+  FormInput,
+  FormRadio,
+  FormSelect,
+  FormTextarea,
+} from '@/components/forms';
 import { useFieldIds } from '@/components/forms/FormField';
 import { Modal } from '@/components/feedback/Modal';
 import { useToast } from '@/components/feedback/Toast';
 import { Button } from '@/components/ui/Button';
+import { DatePicker } from '@/components/ui/DatePicker';
 import { fieldClasses } from '@/components/ui/field-styles';
 import { Switch } from '@/components/ui/Switch';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { invalidateQueries, useApiQuery } from '@/hooks/useApiQuery';
 import { useZodForm } from '@/hooks/useZodForm';
 import { cn } from '@/lib/cn';
-import { createEvent, EVENT_PROJECTS_KEY, EVENTS_KEY, fetchEventProjects, replaceEvent } from './api';
+import {
+  createEvent,
+  EVENT_PROJECTS_KEY,
+  EVENTS_KEY,
+  fetchEventProjects,
+  replaceEvent,
+} from './api';
 import { AttendeePicker } from './AttendeePicker';
 import { DAY_MS, dayToKey, eventDays, localKey, localTime } from './dates';
 import { TONES } from './tones';
@@ -96,18 +116,25 @@ function useKeepDuration(form: UseFormReturn<EventFormInput>) {
       const before = { ...values };
       const after = { ...values, [field]: next };
       form.setValue(field, next, { shouldDirty: true, shouldValidate: true });
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(after.startDate) || !/^\d{2}:\d{2}$/.test(after.startTime)) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(after.startDate) || !/^\d{2}:\d{2}$/.test(after.startTime))
+        return;
       const old = eventWindowFromForm(before);
       const duration = Date.parse(old.endsAt) - Date.parse(old.startsAt);
       if (!Number.isFinite(duration) || duration <= 0) return;
       if (values.allDay) {
         const start = Date.parse(`${after.startDate}T00:00:00Z`);
-        form.setValue('endDate', new Date(start + duration - DAY_MS).toISOString().slice(0, 10), { shouldDirty: true, shouldValidate: true });
+        form.setValue('endDate', new Date(start + duration - DAY_MS).toISOString().slice(0, 10), {
+          shouldDirty: true,
+          shouldValidate: true,
+        });
         return;
       }
       const end = new Date(Date.parse(`${after.startDate}T${after.startTime}:00`) + duration);
       form.setValue('endDate', localKey(end), { shouldDirty: true, shouldValidate: true });
-      form.setValue('endTime', `${pad(end.getHours())}:${pad(end.getMinutes())}`, { shouldDirty: true, shouldValidate: true });
+      form.setValue('endTime', `${pad(end.getHours())}:${pad(end.getMinutes())}`, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
     },
     [form],
   );
@@ -160,23 +187,43 @@ function EventForm({ state, onClose }: { state: EventDialogState; onClose: () =>
     [editing, onClose, toast],
   );
 
-  const { form, onSubmit } = useZodForm(eventFormSchema, { defaultValues: defaultsFor(state) }, submit);
+  const { form, onSubmit } = useZodForm(
+    eventFormSchema,
+    { defaultValues: defaultsFor(state) },
+    submit,
+  );
   const allDay = useWatch({ control: form.control, name: 'allDay' });
   const keepDuration = useKeepDuration(form);
   const projectOptions = [...(projects.data ?? [])];
-  if (editing?.project && !projectOptions.some((p) => p.id === editing.project?.id)) projectOptions.push(editing.project);
+  if (editing?.project && !projectOptions.some((p) => p.id === editing.project?.id))
+    projectOptions.push(editing.project);
 
   return (
     <FormProvider {...form}>
       <form id="event-form" onSubmit={onSubmit} noValidate className="space-y-5">
         <FormError />
-        <FormInput name="title" label="Title" required maxLength={CALENDAR_LIMITS.titleMax} placeholder="e.g. Sprint planning" autoFocus />
+        <FormInput
+          name="title"
+          label="Title"
+          required
+          maxLength={CALENDAR_LIMITS.titleMax}
+          placeholder="e.g. Sprint planning"
+          autoFocus
+        />
 
         <div className="rounded-lg border border-line bg-surface-2 p-4">
           <Controller
             name="allDay"
             control={form.control}
-            render={({ field }) => <Switch id="event-all-day" checked={field.value} onChange={field.onChange} label="All day" description="Blocks out whole days in every time zone." />}
+            render={({ field }) => (
+              <Switch
+                id="event-all-day"
+                checked={field.value}
+                onChange={field.onChange}
+                label="All day"
+                description="Blocks out whole days in every time zone."
+              />
+            )}
           />
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <FormField name="startDate" label="Starts" required>
@@ -198,20 +245,44 @@ function EventForm({ state, onClose }: { state: EventDialogState; onClose: () =>
           </div>
         </div>
 
-        <FormInput name="location" label="Location" maxLength={CALENDAR_LIMITS.locationMax} placeholder="Room, address or video link" />
-        <FormTextarea name="description" label="Description" maxLength={CALENDAR_LIMITS.descriptionMax} rows={3} />
+        <FormInput
+          name="location"
+          label="Location"
+          maxLength={CALENDAR_LIMITS.locationMax}
+          placeholder="Room, address or video link"
+        />
+        <FormTextarea
+          name="description"
+          label="Description"
+          maxLength={CALENDAR_LIMITS.descriptionMax}
+          rows={3}
+        />
         <ColorSwatches />
         <FormRadio
           name="visibility"
           legend="Who can see it"
-          options={EVENT_VISIBILITIES.map((v) => ({ value: v, label: EVENT_VISIBILITY_LABELS[v], description: EVENT_VISIBILITY_HINTS[v] }))}
+          options={EVENT_VISIBILITIES.map((v) => ({
+            value: v,
+            label: EVENT_VISIBILITY_LABELS[v],
+            description: EVENT_VISIBILITY_HINTS[v],
+          }))}
         />
-        <FormField name="attendeeIds" label="Attendees" hint="They'll get an invitation and can reply.">
+        <FormField
+          name="attendeeIds"
+          label="Attendees"
+          hint="They'll get an invitation and can reply."
+        >
           <Controller
             name="attendeeIds"
             control={form.control}
             render={({ field }) => (
-              <AttendeePicker value={field.value} onChange={field.onChange} onBlur={field.onBlur} known={editing?.attendees.map((a) => a.user) ?? []} excludeId={organizerId} />
+              <AttendeePicker
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                known={editing?.attendees.map((a) => a.user) ?? []}
+                excludeId={organizerId}
+              />
             )}
           />
         </FormField>
@@ -236,25 +307,36 @@ function EventForm({ state, onClose }: { state: EventDialogState; onClose: () =>
   );
 }
 
-function DateInput({ name, onValue }: { name: 'startDate' | 'endDate'; onValue?: (value: string) => void }) {
+function DateInput({
+  name,
+  onValue,
+}: {
+  name: 'startDate' | 'endDate';
+  onValue?: (value: string) => void;
+}) {
   const { register } = useFormContext<EventFormInput>();
   const ids = useFieldIdsSafe();
   const field = register(name);
   return (
-    <input
-      type="date"
+    <DatePicker
       {...field}
       {...ids}
+      invalid={Boolean(ids['aria-invalid'])}
       onChange={(e) => {
         if (onValue) onValue(e.target.value);
         else void field.onChange(e);
       }}
-      className={fieldInput(ids['aria-invalid'])}
     />
   );
 }
 
-function TimeInput({ name, onValue }: { name: 'startTime' | 'endTime'; onValue?: (value: string) => void }) {
+function TimeInput({
+  name,
+  onValue,
+}: {
+  name: 'startTime' | 'endTime';
+  onValue?: (value: string) => void;
+}) {
   const { register } = useFormContext<EventFormInput>();
   const ids = useFieldIdsSafe();
   const field = register(name);
@@ -273,16 +355,32 @@ function TimeInput({ name, onValue }: { name: 'startTime' | 'endTime'; onValue?:
   );
 }
 
-export function EventDialog({ state, onClose }: { state: EventDialogState | null; onClose: () => void }) {
+export function EventDialog({
+  state,
+  onClose,
+}: {
+  state: EventDialogState | null;
+  onClose: () => void;
+}) {
   return (
     <Modal
       open={state !== null}
       onClose={onClose}
       size="lg"
       title={state?.kind === 'edit' ? 'Edit event' : 'New event'}
-      description={state?.kind === 'edit' ? 'Changing the time asks everyone to reply again.' : 'Invitees are notified as soon as you save.'}
+      description={
+        state?.kind === 'edit'
+          ? 'Changing the time asks everyone to reply again.'
+          : 'Invitees are notified as soon as you save.'
+      }
     >
-      {state && <EventForm key={state.kind === 'edit' ? state.event.id : `new-${state.day}-${state.hour ?? ''}`} state={state} onClose={onClose} />}
+      {state && (
+        <EventForm
+          key={state.kind === 'edit' ? state.event.id : `new-${state.day}-${state.hour ?? ''}`}
+          state={state}
+          onClose={onClose}
+        />
+      )}
     </Modal>
   );
 }
