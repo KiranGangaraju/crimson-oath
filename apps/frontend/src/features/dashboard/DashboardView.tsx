@@ -1,5 +1,6 @@
 'use client';
 
+import { CountUp } from '@/components/ui/CountUp';
 import { Activity, CalendarClock, FileText, HardDrive, Upload, Users } from 'lucide-react';
 import Link from 'next/link';
 import type { DashboardSummary } from '@vellum/shared';
@@ -99,7 +100,7 @@ export function DashboardView() {
               <section className="glow-frame rounded-xl border border-line bg-surface p-5 shadow-card" aria-labelledby="recent-activity">
                 <header className="mb-4 flex items-center justify-between">
                   <h2 id="recent-activity" className="font-display text-lg font-bold">
-                    Recent activity <span className="ml-1 text-[13px] font-normal text-ink-3 tabular">{formatNumber(data.activityLast7Days)} events this week</span>
+                    Recent activity <span className="ml-1 text-[13px] font-normal text-ink-3 "><CountUp value={formatNumber(data.activityLast7Days)} /> events this week</span>
                   </h2>
                   <Link href="/activity" className="rounded-sm text-[13px] text-accent-text hover:underline">Full history</Link>
                 </header>

@@ -266,6 +266,8 @@
   --animate-slide-in: slide-in 300ms var(--ease-out-soft);
   --animate-shimmer: shimmer 1.4s linear infinite;
   --animate-pop: pop 320ms var(--ease-spring);
+  --animate-count-flash: count-flash 700ms var(--ease-out-soft);
+  --animate-grow-x: grow-x 900ms var(--ease-out-soft) both;
 }
 
 @keyframes fade-in {
@@ -318,6 +320,15 @@
 @keyframes drift-cloud {
   from { transform: translateX(-4%); }
   to { transform: translateX(4%); }
+}
+@keyframes count-flash {
+  0% { transform: scale(1); color: inherit; text-shadow: none; }
+  30% { transform: scale(1.08); color: var(--accent-text); text-shadow: 0 0 18px var(--glow); }
+  100% { transform: none; color: inherit; text-shadow: none; }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
 }
 @keyframes sheen {
   from { transform: translateX(-120%) skewX(-20deg); }

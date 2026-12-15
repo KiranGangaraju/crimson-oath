@@ -1,5 +1,6 @@
 'use client';
 
+import { CountUp } from '@/components/ui/CountUp';
 import { useState } from 'react';
 import type { ApiLogStats } from '@vellum/shared';
 import { ChartCard, DataTableSimple } from '@/features/dashboard/ChartCard';
@@ -194,9 +195,9 @@ export function MethodChart({ stats }: { stats: ApiLogStats }) {
         <li key={m.method} className="grid grid-cols-[4.25rem_1fr_auto] items-center gap-3 text-[13px]">
           <MethodBadge method={m.method} />
           <div className="h-2 rounded-[2px] bg-sunken">
-            <div className="h-full rounded-[2px] bg-chart-bar" style={{ width: `max(${(m.count / max) * 100}%, 4px)` }} />
+            <div className="h-full origin-left animate-grow-x rounded-[2px] bg-chart-bar" style={{ width: `max(${(m.count / max) * 100}%, 4px)` }} />
           </div>
-          <span className="tabular min-w-12 text-right text-ink-2">{formatNumber(m.count)}</span>
+          <CountUp value={formatNumber(m.count)} className="min-w-12 text-right text-ink-2" />
         </li>
       ))}
     </ul>

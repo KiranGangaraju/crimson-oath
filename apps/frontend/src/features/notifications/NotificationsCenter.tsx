@@ -1,5 +1,6 @@
 'use client';
 
+import { CountUp } from '@/components/ui/CountUp';
 import { BellDot, BellRing, CheckCheck, Eraser, Filter, Inbox, PartyPopper } from 'lucide-react';
 import { useCallback, useState, type ReactNode } from 'react';
 import { EmptyState } from '@/components/data-display/EmptyState';
@@ -124,8 +125,8 @@ export function NotificationsCenter() {
           <>
             Notifications
             {unreadCount > 0 && (
-              <span key={unreadCount} className="ml-3 inline-flex h-8 animate-pop items-center rounded-full bg-accent-gradient px-3 align-middle font-sans text-sm font-bold text-white tabular shadow-glow">
-                {formatNumber(unreadCount)} new
+              <span className="ml-3 inline-flex h-8 animate-pop items-center rounded-full bg-accent-gradient px-3 align-middle font-sans text-sm font-bold text-white tabular shadow-glow">
+                <CountUp value={formatNumber(unreadCount)} /> new
               </span>
             )}
           </>

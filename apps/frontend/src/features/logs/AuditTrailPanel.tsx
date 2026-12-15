@@ -1,5 +1,6 @@
 'use client';
 
+import { CountUp } from '@/components/ui/CountUp';
 import { Activity, Download } from 'lucide-react';
 import { API_LOG_LIMITS } from '@vellum/shared';
 import { ActivityTimeline } from '@/components/data-display/ActivityTimeline';
@@ -54,7 +55,7 @@ export function AuditTrailPanel() {
           <h2 className="slash-underline inline-block pb-1.5 font-display text-[15px] font-black tracking-wider uppercase">Audit trail</h2>
           <p className="text-[13px] text-ink-3">
             {canExport ? 'Every recorded action across the workspace.' : 'Your own sign-ins, uploads and changes.'}
-            {list.data && !invalidRange && <span className="tabular"> · {formatNumber(list.data.meta.total)} events</span>}
+            {list.data && !invalidRange && <span> · <CountUp value={formatNumber(list.data.meta.total)} /> events</span>}
           </p>
         </div>
         {canExport && (

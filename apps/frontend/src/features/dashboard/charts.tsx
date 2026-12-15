@@ -1,5 +1,6 @@
 'use client';
 
+import { CountUp } from '@/components/ui/CountUp';
 import { useState } from 'react';
 import type { DashboardSummary } from '@vellum/shared';
 import { CATEGORY_SWATCH } from '@/components/shared/badges';
@@ -99,10 +100,10 @@ export function CategoryChart({ data }: { data: DashboardSummary['documentsByCat
               <span className={cn('size-2 shrink-0 rounded-full', d.color ? CATEGORY_SWATCH[d.color] : 'bg-ink-3')} aria-hidden />
               <span className="truncate">{d.name}</span>
             </span>
-            <span className="tabular text-ink-2">{formatNumber(d.count)}</span>
+            <CountUp value={formatNumber(d.count)} className="text-ink-2" />
           </div>
           <div className="h-2 rounded-full bg-sunken">
-            <div className="h-full rounded-full bg-chart-bar" style={{ width: `${(d.count / max) * 100}%` }} />
+            <div className="h-full origin-left animate-grow-x rounded-full bg-chart-bar" style={{ width: `${(d.count / max) * 100}%` }} />
           </div>
         </li>
       ))}

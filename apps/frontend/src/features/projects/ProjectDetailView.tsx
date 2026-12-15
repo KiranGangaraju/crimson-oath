@@ -1,5 +1,6 @@
 'use client';
 
+import { CountUp } from '@/components/ui/CountUp';
 import { Archive, ArchiveRestore, KanbanSquare, List, MoreHorizontal, Pencil, Trash2, Users } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCallback, useState } from 'react';
@@ -51,7 +52,7 @@ function ProjectHero({ project }: { project: ProjectDetail }) {
           </ProgressRing>
           <div className="space-y-2">
             <p className="text-[13px] text-ink-3">
-              <span className="tabular font-display text-xl font-black text-ink">{project.taskCounts.DONE}</span> of <span className="tabular font-semibold text-ink-2">{project.taskTotal}</span> tasks complete
+              <CountUp value={project.taskCounts.DONE} className="font-display text-xl font-black text-ink" /> of <CountUp value={project.taskTotal} className="font-semibold text-ink-2" /> tasks complete
             </p>
             <AvatarStack users={project.members.map((m) => m.user)} total={project.memberCount} max={6} />
             {project.myRole && <p className="text-xs text-ink-3">You are {project.myRole === 'VIEWER' ? 'a' : 'an'} <span className="font-semibold text-ink-2">{PROJECT_ROLE_LABELS[project.myRole].toLowerCase()}</span></p>}
@@ -66,7 +67,9 @@ function ProjectHero({ project }: { project: ProjectDetail }) {
                   <StatusIcon status={s} className="[&>svg]:size-3.5" />
                   {TASK_STATUS_LABELS[s]}
                 </dt>
-                <dd className={cn('tabular mt-1 font-display text-2xl font-black', TONE[STATUS_TONE[s]].text)}>{project.taskCounts[s]}</dd>
+                <dd className={cn('tabular mt-1 font-display text-2xl font-black', TONE[STATUS_TONE[s]].text)}>
+                  <CountUp value={project.taskCounts[s]} />
+                </dd>
               </div>
             ))}
           </dl>
