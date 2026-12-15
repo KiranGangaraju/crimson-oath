@@ -34,6 +34,8 @@ async function main(): Promise<void> {
   const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: url, options: '-c timezone=UTC' }) });
 
   try {
+    const known = new Set((await prisma.permission.findMany({ select: { key: true } })).map((p) => p.key));
+    const introduced = new Set(PERMISSION_DEFINITIONS.map((p) => p.key).filter((key) => !known.has(key)));
     for (const p of PERMISSION_DEFINITIONS) {
       await prisma.permission.upsert({
         where: { key: p.key },
@@ -51,8 +53,14 @@ async function main(): Promise<void> {
       });
       // Administrator always holds every permission; other built-in roles are only populated on first seed.
       const existing = await prisma.rolePermission.count({ where: { roleId: record.id } });
-      if (role.key === SYSTEM_ROLES.ADMIN || existing === 0) {
-        const data = DEFAULT_ROLE_PERMISSIONS[role.key].map((key) => ({ roleId: record.id, permissionId: permissions.get(key)! }));
+      // Permissions added by a release are granted to built-in roles once, so upgrades keep working without
+      // overriding later edits an administrator made to those roles.
+      const keys =
+        role.key === SYSTEM_ROLES.ADMIN || existing === 0
+          ? DEFAULT_ROLE_PERMISSIONS[role.key]
+          : DEFAULT_ROLE_PERMISSIONS[role.key].filter((key) => introduced.has(key));
+      if (keys.length) {
+        const data = keys.map((key) => ({ roleId: record.id, permissionId: permissions.get(key)! }));
         await prisma.rolePermission.createMany({ data, skipDuplicates: true });
       }
     }

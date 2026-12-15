@@ -68,7 +68,7 @@ export function Popover({ trigger, triggerLabel, triggerClassName, children, ali
           role={role}
           aria-label={label}
           className={cn(
-            'absolute top-full z-40 mt-2 min-w-48 animate-rise rounded-lg border border-line bg-surface p-1.5 shadow-pop',
+            'absolute top-full z-40 mt-2 min-w-48 animate-rise rounded-2xl border border-line bg-surface-2 p-1.5 shadow-pop',
             align === 'end' ? 'right-0' : 'left-0',
             className,
           )}

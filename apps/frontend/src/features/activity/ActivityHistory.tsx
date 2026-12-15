@@ -43,7 +43,7 @@ export function ActivityHistory() {
         title="Activity"
         description={can('activity.read') ? 'Every recorded action across the workspace.' : 'Your own sign-ins, uploads and changes.'}
       />
-      <section className="rounded-xl border border-line bg-surface shadow-card">
+      <section className="glow-frame rounded-xl border border-line bg-surface shadow-card">
         <FilterPanel activeCount={activeFilters} onClear={() => update({ category: '', from: '', to: '' })}>
           <Select aria-label="Type of activity" value={state.category} onChange={(e) => update({ category: e.target.value })} placeholder="All activity" options={CATEGORIES} />
           <label className="flex items-center gap-2 text-[13px] text-ink-3">

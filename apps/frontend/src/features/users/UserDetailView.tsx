@@ -133,7 +133,7 @@ function UserDetailContent({ id }: { id: string }) {
             }
           />
           {can('users.update') && (
-            <section className="rounded-xl border border-line bg-surface p-6 shadow-card" aria-labelledby="edit-heading">
+            <section className="glow-frame rounded-xl border border-line bg-surface p-6 shadow-card" aria-labelledby="edit-heading">
               <h2 id="edit-heading" className="mb-5 font-medium">Details and role</h2>
               <EditUserForm key={u.updatedAt} user={u} onSaved={refresh} />
             </section>
@@ -154,7 +154,7 @@ function UserDetailContent({ id }: { id: string }) {
             ))}
           </dl>
           {can('activity.read') && (
-            <section className="rounded-xl border border-line bg-surface p-5 shadow-card" aria-labelledby="ua-heading">
+            <section className="glow-frame rounded-xl border border-line bg-surface p-5 shadow-card" aria-labelledby="ua-heading">
               <h2 id="ua-heading" className="mb-4 font-medium">Recent activity</h2>
               <UserActivity id={u.id} />
             </section>

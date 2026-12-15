@@ -16,6 +16,10 @@ import { DocumentsModule } from './documents/documents.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { HealthModule } from './health/health.module';
 import { SecurityModule } from './security/security.module';
+import { NotificationCenterModule } from './notification-center/notification-center.module';
+import { ProjectsModule } from './projects/projects.module';
+import { CalendarModule } from './calendar/calendar.module';
+import { ApiLogsModule } from './api-logs/api-logs.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 import { CsrfGuard } from './auth/guards/csrf.guard';
 import { PermissionsGuard } from './common/guards/permissions.guard';
@@ -46,6 +50,10 @@ import { RequestContextMiddleware } from './common/middleware/request-context.mi
     DocumentsModule,
     DashboardModule,
     HealthModule,
+    NotificationCenterModule,
+    ProjectsModule,
+    CalendarModule,
+    ApiLogsModule,
   ],
   providers: [
     // Guards run in registration order: rate limit → authenticate → CSRF → authorise.

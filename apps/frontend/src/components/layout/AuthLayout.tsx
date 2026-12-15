@@ -1,36 +1,46 @@
 import type { ReactNode } from 'react';
 import { Logo } from '@/components/shared/Logo';
+import { SceneBackdrop } from '@/components/shared/SceneBackdrop';
 
-/** Split layout: a calm editorial panel beside a focused form column. */
+const FEATURES = [
+  { kanji: '守', title: 'Guarded', body: 'Argon2id, encrypted payloads, CSRF and rate limits.' },
+  { kanji: '絆', title: 'Together', body: 'Projects, calendars and documents shared with your team.' },
+  { kanji: '記', title: 'Recorded', body: 'Every action and API call is logged for review.' },
+];
+
+/** Full-bleed scenery with a hero line on the left and a frosted form card on the right. */
 export function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="paper-grain relative hidden flex-col justify-between overflow-hidden border-r border-line bg-sunken p-12 lg:flex">
+    <div className="relative grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]">
+      <SceneBackdrop />
+      <aside className="relative hidden flex-col justify-between p-12 lg:flex">
         <Logo href="/login" />
-        <div className="relative max-w-md">
-          <p className="font-display text-[40px] leading-[1.1] font-medium tracking-tight text-ink">
-            Every document,
+        <div className="max-w-xl animate-rise">
+          <p lang="ja" aria-hidden className="mb-3 font-kanji text-2xl font-bold tracking-[0.3em] text-accent-text">新しい冒険</p>
+          <p className="font-display text-[52px] leading-[1.05] font-black tracking-tight text-ink">
+            Every project is
             <br />
-            <em className="text-accent-text">kept with care.</em>
+            <span className="text-gradient">a new adventure.</span>
           </p>
-          <p className="mt-5 text-[15px] leading-7 text-ink-2">
-            Vellum verifies every upload, stores it privately and records who touched what — so your team can share confidently.
+          <p className="mt-5 max-w-md text-base leading-7 text-ink-2">
+            Plan with your team, keep your documents safe, and see every step of the journey in one calm workspace.
           </p>
         </div>
-        <ul className="relative grid grid-cols-3 gap-4 text-xs text-ink-3">
-          <li><span className="block font-display text-lg text-ink">Argon2id</span>password hashing</li>
-          <li><span className="block font-display text-lg text-ink">Verified</span>file content checks</li>
-          <li><span className="block font-display text-lg text-ink">Audited</span>activity history</li>
-        </ul>
-        <svg aria-hidden viewBox="0 0 400 400" className="absolute -right-24 -bottom-24 size-[420px] text-line-strong opacity-60">
-          {Array.from({ length: 9 }, (_, i) => (
-            <circle key={i} cx="200" cy="200" r={40 + i * 20} fill="none" stroke="currentColor" strokeWidth="0.75" />
+        <ul className="stagger grid max-w-2xl grid-cols-3 gap-3">
+          {FEATURES.map((f) => (
+            <li key={f.title} className="glow-frame rounded-xl border border-line bg-surface p-4 shadow-card">
+              <span lang="ja" aria-hidden className="font-kanji text-2xl font-black text-accent-text">{f.kanji}</span>
+              <span className="mt-1 block text-sm font-semibold text-ink">{f.title}</span>
+              <span className="mt-0.5 block text-xs leading-5 text-ink-3">{f.body}</span>
+            </li>
           ))}
-        </svg>
+        </ul>
       </aside>
-      <main className="flex flex-col px-5 py-8 sm:px-10">
+      <main className="relative flex flex-col px-4 py-6 sm:px-8 lg:py-8 lg:pr-8 lg:pl-0">
         <Logo href="/login" className="lg:hidden" />
-        <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-10 animate-rise">{children}</div>
+        <div className="glow-frame mx-auto my-auto w-full max-w-[460px] animate-rise rounded-[28px] border border-line bg-surface px-6 py-9 shadow-pop sm:px-9">
+          {children}
+        </div>
       </main>
     </div>
   );

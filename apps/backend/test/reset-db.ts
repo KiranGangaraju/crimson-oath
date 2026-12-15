@@ -8,7 +8,7 @@ async function main(): Promise<void> {
   const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL!, options: '-c timezone=UTC' }) });
   try {
     await prisma.$executeRawUnsafe(
-      'TRUNCATE TABLE activity_logs, document_shares, documents, categories, verification_tokens, sessions, users, role_permissions, roles, permissions RESTART IDENTITY CASCADE',
+      'TRUNCATE TABLE api_request_logs, app_settings, notifications, notification_preferences, event_attendees, calendar_events, task_comments, tasks, project_members, projects, activity_logs, document_shares, documents, categories, verification_tokens, sessions, users, role_permissions, roles, permissions RESTART IDENTITY CASCADE',
     );
   } finally {
     await prisma.$disconnect();

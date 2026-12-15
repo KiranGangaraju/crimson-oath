@@ -15,7 +15,7 @@ export function UserProfileCard({ user, actions }: { user: UserDetail; actions?:
 
   return (
     <section className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
-      <div className="paper-grain h-20 border-b border-line bg-accent-soft/60" />
+      <div className="speed-lines h-24 border-b border-line bg-accent-gradient opacity-90" />
       <div className="px-6 pb-6">
         <Avatar name={user.fullName} src={user.avatarUrl} size="xl" className="-mt-12 ring-4" />
         <div className="mt-3 flex flex-wrap items-start justify-between gap-3">

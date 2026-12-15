@@ -1,7 +1,9 @@
+import type { webcrypto } from 'node:crypto';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { EncryptedPayload, HandshakeResponse } from '@vellum/shared';
 import { ADMIN, Client, createApp } from './helpers';
 
+type CryptoKey = webcrypto.CryptoKey;
 const { subtle } = globalThis.crypto;
 const b64 = (bytes: ArrayBuffer | Uint8Array) => Buffer.from(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)).toString('base64url');
 const unb64 = (value: string) => new Uint8Array(Buffer.from(value, 'base64url'));

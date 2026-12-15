@@ -1,7 +1,7 @@
 import { COOKIE_NAMES } from '@vellum/shared';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const PROTECTED = ['/dashboard', '/documents', '/activity', '/profile', '/users', '/roles'];
+const PROTECTED = ['/dashboard', '/documents', '/activity', '/profile', '/users', '/roles', '/projects', '/calendar', '/notifications', '/logs'];
 const apiOrigin = new URL(process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api/v1').origin;
 const isDev = process.env.NODE_ENV !== 'production';
 

@@ -11,6 +11,14 @@ export const PERMISSIONS = {
   DOCUMENTS_MANAGE: 'documents.manage',
   CATEGORIES_MANAGE: 'categories.manage',
   ACTIVITY_READ: 'activity.read',
+  PROJECTS_READ: 'projects.read',
+  PROJECTS_CREATE: 'projects.create',
+  PROJECTS_MANAGE: 'projects.manage',
+  CALENDAR_READ: 'calendar.read',
+  CALENDAR_MANAGE: 'calendar.manage',
+  LOGS_READ: 'logs.read',
+  LOGS_MANAGE: 'logs.manage',
+  NOTIFICATIONS_BROADCAST: 'notifications.broadcast',
 } as const;
 
 export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -18,7 +26,7 @@ export const ALL_PERMISSIONS = Object.values(PERMISSIONS) as Permission[];
 
 export interface PermissionDefinition {
   key: Permission;
-  group: 'Workspace' | 'People' | 'Documents' | 'Governance';
+  group: 'Workspace' | 'People' | 'Documents' | 'Projects' | 'Calendar' | 'Governance';
   label: string;
   description: string;
 }
@@ -34,6 +42,14 @@ export const PERMISSION_DEFINITIONS: readonly PermissionDefinition[] = [
   { key: 'documents.create', group: 'Documents', label: 'Upload documents', description: 'Add new documents to the vault.' },
   { key: 'documents.manage', group: 'Documents', label: 'Manage all documents', description: 'Edit or delete any document regardless of owner.' },
   { key: 'categories.manage', group: 'Documents', label: 'Manage categories', description: 'Create, rename and remove document categories.' },
+  { key: 'projects.read', group: 'Projects', label: 'View projects', description: 'Open projects you belong to and their task boards.' },
+  { key: 'projects.create', group: 'Projects', label: 'Create projects', description: 'Start new projects and invite members to them.' },
+  { key: 'projects.manage', group: 'Projects', label: 'Manage all projects', description: 'Edit, archive or delete any project and its tasks.' },
+  { key: 'calendar.read', group: 'Calendar', label: 'Use the calendar', description: 'See events you are invited to and schedule your own.' },
+  { key: 'calendar.manage', group: 'Calendar', label: 'Manage all events', description: 'Edit or cancel any event in the workspace.' },
+  { key: 'logs.read', group: 'Governance', label: 'View API logs', description: 'Inspect API request logs, latency and error rates.' },
+  { key: 'logs.manage', group: 'Governance', label: 'Manage logs', description: 'Purge logs and change the retention period.' },
+  { key: 'notifications.broadcast', group: 'Governance', label: 'Send announcements', description: 'Broadcast a notification to everyone in the workspace.' },
   { key: 'roles.read', group: 'Governance', label: 'View roles', description: 'See roles and the permissions they grant.' },
   { key: 'roles.manage', group: 'Governance', label: 'Manage roles', description: 'Create roles and change their permissions.' },
 ];
@@ -56,8 +72,15 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<SystemRoleKey, readonly Permission
     'documents.create',
     'documents.manage',
     'categories.manage',
+    'projects.read',
+    'projects.create',
+    'projects.manage',
+    'calendar.read',
+    'calendar.manage',
+    'logs.read',
+    'notifications.broadcast',
   ],
-  member: ['dashboard.read', 'documents.read', 'documents.create'],
+  member: ['dashboard.read', 'documents.read', 'documents.create', 'projects.read', 'projects.create', 'calendar.read'],
 };
 
 export const USER_STATUSES = ['PENDING', 'ACTIVE', 'DEACTIVATED'] as const;
@@ -192,6 +215,23 @@ export const ACTIVITY_ACTIONS = {
   ROLE_CREATED: 'role.created',
   ROLE_UPDATED: 'role.updated',
   ROLE_DELETED: 'role.deleted',
+  PROJECT_CREATED: 'project.created',
+  PROJECT_UPDATED: 'project.updated',
+  PROJECT_ARCHIVED: 'project.archived',
+  PROJECT_DELETED: 'project.deleted',
+  PROJECT_MEMBERS_CHANGED: 'project.members_changed',
+  TASK_CREATED: 'task.created',
+  TASK_UPDATED: 'task.updated',
+  TASK_MOVED: 'task.moved',
+  TASK_DELETED: 'task.deleted',
+  TASK_COMMENTED: 'task.commented',
+  EVENT_CREATED: 'event.created',
+  EVENT_UPDATED: 'event.updated',
+  EVENT_DELETED: 'event.deleted',
+  EVENT_RSVP: 'event.rsvp',
+  LOGS_PURGED: 'logs.purged',
+  LOGS_SETTINGS_UPDATED: 'logs.settings_updated',
+  NOTIFICATION_BROADCAST: 'notification.broadcast',
 } as const;
 export type ActivityAction = (typeof ACTIVITY_ACTIONS)[keyof typeof ACTIVITY_ACTIONS];
 
@@ -227,6 +267,23 @@ export const ACTIVITY_LABELS: Record<ActivityAction, string> = {
   'role.created': 'created role',
   'role.updated': 'updated role',
   'role.deleted': 'deleted role',
+  'project.created': 'created project',
+  'project.updated': 'updated project',
+  'project.archived': 'archived project',
+  'project.deleted': 'deleted project',
+  'project.members_changed': 'changed members of',
+  'task.created': 'created task',
+  'task.updated': 'updated task',
+  'task.moved': 'moved task',
+  'task.deleted': 'deleted task',
+  'task.commented': 'commented on',
+  'event.created': 'scheduled',
+  'event.updated': 'rescheduled',
+  'event.deleted': 'cancelled',
+  'event.rsvp': 'responded to',
+  'logs.purged': 'purged API logs',
+  'logs.settings_updated': 'changed log retention',
+  'notification.broadcast': 'sent an announcement',
 };
 
 export const ERROR_CODES = {
@@ -287,3 +344,62 @@ export interface HandshakeResponse {
   keyToken: string;
   expiresAt: string;
 }
+
+// ─── Projects & tasks ────────────────────────────────────────────────────────
+
+export const PROJECT_STATUSES = ['ACTIVE', 'ARCHIVED'] as const;
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+
+export const PROJECT_ROLES = ['OWNER', 'EDITOR', 'VIEWER'] as const;
+export type ProjectRole = (typeof PROJECT_ROLES)[number];
+
+export const TASK_STATUSES = ['TODO', 'IN_PROGRESS', 'IN_REVIEW', 'DONE'] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+export const TASK_STATUS_LABELS: Record<TaskStatus, string> = {
+  TODO: 'To do',
+  IN_PROGRESS: 'In progress',
+  IN_REVIEW: 'In review',
+  DONE: 'Done',
+};
+
+export const TASK_PRIORITIES = ['LOW', 'MEDIUM', 'HIGH', 'URGENT'] as const;
+export type TaskPriority = (typeof TASK_PRIORITIES)[number];
+
+// ─── Calendar ────────────────────────────────────────────────────────────────
+
+export const EVENT_VISIBILITIES = ['PRIVATE', 'ATTENDEES', 'WORKSPACE'] as const;
+export type EventVisibility = (typeof EVENT_VISIBILITIES)[number];
+
+export const RSVP_STATUSES = ['PENDING', 'ACCEPTED', 'TENTATIVE', 'DECLINED'] as const;
+export type RsvpStatus = (typeof RSVP_STATUSES)[number];
+
+// ─── Notifications ───────────────────────────────────────────────────────────
+
+export const NOTIFICATION_TYPES = {
+  TASK_ASSIGNED: 'task.assigned',
+  TASK_COMMENTED: 'task.commented',
+  TASK_DUE_SOON: 'task.due_soon',
+  PROJECT_ADDED: 'project.added',
+  EVENT_INVITED: 'event.invited',
+  EVENT_UPDATED: 'event.updated',
+  EVENT_CANCELLED: 'event.cancelled',
+  DOCUMENT_SHARED: 'document.shared',
+  ANNOUNCEMENT: 'system.announcement',
+} as const;
+export type NotificationType = (typeof NOTIFICATION_TYPES)[keyof typeof NOTIFICATION_TYPES];
+
+export const NOTIFICATION_TYPE_LABELS: Record<NotificationType, string> = {
+  'task.assigned': 'A task is assigned to me',
+  'task.commented': 'Someone comments on my task',
+  'task.due_soon': 'My task is due soon',
+  'project.added': 'I am added to a project',
+  'event.invited': 'I am invited to an event',
+  'event.updated': 'An event I attend changes',
+  'event.cancelled': 'An event I attend is cancelled',
+  'document.shared': 'A document is shared with me',
+  'system.announcement': 'Workspace announcements',
+};
+
+/** Accent palette shared by projects and calendar events (maps to --color-accent-* tokens). */
+export const ACCENT_COLORS = ['sakura', 'ocean', 'forest', 'sunset', 'violet', 'gold', 'crimson', 'slate'] as const;
+export type AccentColor = (typeof ACCENT_COLORS)[number];

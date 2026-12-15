@@ -26,8 +26,8 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         if (!items.length) return null;
         return (
           <div key={section}>
-            <p className="mb-2 px-3 text-[11px] font-medium tracking-[0.14em] text-ink-3 uppercase">{section}</p>
-            <ul className="space-y-0.5">
+            <p className="mb-2 px-3 text-[10.5px] font-semibold tracking-[0.18em] text-ink-3 uppercase">{section}</p>
+            <ul className="space-y-1">
               {items.map(({ href, label, icon: Icon }) => {
                 const active = isActive(pathname, href);
                 return (
@@ -37,11 +37,20 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                       onClick={onNavigate}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'group flex h-9 items-center gap-3 rounded-md px-3 text-sm transition-colors',
-                        active ? 'bg-surface font-medium text-ink shadow-card' : 'text-ink-2 hover:bg-sunken hover:text-ink',
+                        'group relative flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-all duration-200',
+                        active
+                          ? 'bg-accent-gradient text-white shadow-glow'
+                          : 'text-ink-2 hover:translate-x-0.5 hover:bg-accent-soft hover:text-ink',
                       )}
                     >
-                      <Icon aria-hidden className={cn('size-4', active ? 'text-accent-text' : 'text-ink-3 group-hover:text-ink-2')} />
+                      <span
+                        className={cn(
+                          'flex size-7 items-center justify-center rounded-lg transition-colors',
+                          active ? 'bg-white/20' : 'bg-surface-2 text-ink-3 group-hover:text-accent-text',
+                        )}
+                      >
+                        <Icon aria-hidden className="size-4" />
+                      </span>
                       {label}
                     </Link>
                   </li>
@@ -57,10 +66,15 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-canvas px-4 py-6 lg:flex">
-      <Logo className="mb-10 px-2" />
-      <NavLinks />
-      <p className="mt-auto px-3 text-xs text-ink-3">Files are scanned, verified and stored privately.</p>
+    <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 p-3 lg:block">
+      <div className="glow-frame flex h-full flex-col overflow-y-auto rounded-3xl border border-line bg-surface px-4 py-6 shadow-card">
+        <Logo className="mb-9 px-2" />
+        <NavLinks />
+        <div className="halftone relative mt-auto overflow-hidden rounded-2xl border border-line bg-surface-2 p-4">
+          <p lang="ja" className="font-kanji text-lg font-bold text-accent-text">今日も頑張ろう</p>
+          <p className="mt-1 text-xs leading-5 text-ink-3">“Let’s give it our best today too.” Files are scanned, verified and kept private.</p>
+        </div>
+      </div>
     </aside>
   );
 }

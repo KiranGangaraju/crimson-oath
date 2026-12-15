@@ -1,13 +1,16 @@
 import type { ReactNode } from 'react';
 import type { Theme } from '@/config/theme';
+import type { Scene } from '@/lib/appearance';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { DashboardLayout } from './DashboardLayout';
 
 /** Everything behind sign-in: session bootstrap, then the dashboard shell. */
-export function AppLayout({ children, theme }: { children: ReactNode; theme: Theme }) {
+export function AppLayout({ children, theme, scene }: { children: ReactNode; theme: Theme; scene: Scene }) {
   return (
     <AuthProvider>
-      <DashboardLayout theme={theme}>{children}</DashboardLayout>
+      <DashboardLayout theme={theme} scene={scene}>
+        {children}
+      </DashboardLayout>
     </AuthProvider>
   );
 }

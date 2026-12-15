@@ -44,7 +44,7 @@ export function DocumentPreview({ document }: { document: DocumentDetail }) {
   const frame = 'overflow-hidden rounded-lg border border-line bg-sunken';
   if (kind === 'image') {
     return (
-      <div className={`${frame} paper-grain flex max-h-[70vh] items-center justify-center p-4`}>
+      <div className={`${frame} halftone flex max-h-[70vh] items-center justify-center p-4`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- authenticated stream from the API; next/image cannot send credentials */}
         <img src={src} alt={`Preview of ${document.title}`} className="max-h-[66vh] max-w-full rounded-sm object-contain shadow-card" />
       </div>

@@ -100,7 +100,7 @@ export function DocumentsList() {
           )
         }
       />
-      <section className="rounded-xl border border-line bg-surface shadow-card">
+      <section className="glow-frame rounded-xl border border-line bg-surface shadow-card">
         <FilterPanel
           activeCount={activeFilters}
           onClear={() => update({ scope: '', categoryId: '', visibility: '', kind: '' })}

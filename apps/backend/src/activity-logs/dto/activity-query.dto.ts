@@ -11,7 +11,7 @@ export class ActivityQueryDto extends PaginationQueryDto {
 
   /** Action family, e.g. "document" or "auth". */
   @IsOptional()
-  @IsIn(['auth', 'profile', 'document', 'category', 'user', 'role'])
+  @IsIn(['auth', 'profile', 'document', 'category', 'user', 'role', 'project', 'task', 'event', 'logs', 'notification'])
   category?: string;
 
   @IsOptional()
@@ -19,7 +19,7 @@ export class ActivityQueryDto extends PaginationQueryDto {
   actorId?: string;
 
   @IsOptional()
-  @IsIn(['user', 'document', 'role', 'category', 'session'])
+  @IsIn(['user', 'document', 'role', 'category', 'session', 'project', 'task', 'event', 'log', 'notification'])
   entityType?: string;
 
   @IsOptional()

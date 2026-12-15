@@ -1,32 +1,32 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono, Plus_Jakarta_Sans, Zen_Maru_Gothic } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { ToastProvider } from '@/components/feedback/Toast';
-import { getTheme } from '@/lib/theme';
+import { getScene, getTheme } from '@/lib/theme';
 import './globals.css';
 
-const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument', display: 'swap' });
-const display = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap', axes: ['opsz', 'SOFT'] });
+const sans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
+const display = Zen_Maru_Gothic({ subsets: ['latin'], weight: ['500', '700', '900'], variable: '--font-zen', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'Vellum', template: '%s · Vellum' },
-  description: 'Secure document workspace for teams.',
+  description: 'Secure workspace for documents, projects and schedules.',
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f3ec' },
-    { media: '(prefers-color-scheme: dark)', color: '#111412' },
+    { media: '(prefers-color-scheme: light)', color: '#fbf4f8' },
+    { media: '(prefers-color-scheme: dark)', color: '#060918' },
   ],
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const theme = await getTheme();
+  const [theme, scene] = await Promise.all([getTheme(), getScene()]);
   return (
-    <html lang="en" className={`${theme} ${sans.variable} ${display.variable} ${mono.variable}`}>
-      <body className="min-h-dvh bg-canvas font-sans text-ink antialiased">
+    <html lang="en" data-scene={scene} className={`${theme} ${sans.variable} ${display.variable} ${mono.variable}`}>
+      <body className="min-h-dvh font-sans text-ink antialiased">
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

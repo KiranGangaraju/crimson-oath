@@ -71,7 +71,7 @@ export function DashboardView() {
               </div>
               <div className="grid gap-4 lg:grid-cols-3">
                 <CategoryChart data={data.documentsByCategory} />
-                <section className="rounded-xl border border-line bg-surface shadow-card lg:col-span-2" aria-labelledby="recent-docs">
+                <section className="glow-frame rounded-xl border border-line bg-surface shadow-card lg:col-span-2" aria-labelledby="recent-docs">
                   <header className="flex items-center justify-between px-5 pt-5 pb-2">
                     <h2 id="recent-docs" className="font-medium">Recently updated</h2>
                     <Link href="/documents" className="rounded-sm text-[13px] text-accent-text hover:underline">View all</Link>
@@ -85,7 +85,7 @@ export function DashboardView() {
                   )}
                 </section>
               </div>
-              <section className="rounded-xl border border-line bg-surface p-5 shadow-card" aria-labelledby="recent-activity">
+              <section className="glow-frame rounded-xl border border-line bg-surface p-5 shadow-card" aria-labelledby="recent-activity">
                 <header className="mb-4 flex items-center justify-between">
                   <h2 id="recent-activity" className="font-medium">
                     Recent activity <span className="ml-1 text-[13px] font-normal text-ink-3 tabular">{formatNumber(data.activityLast7Days)} events this week</span>

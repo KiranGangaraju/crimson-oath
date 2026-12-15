@@ -93,7 +93,7 @@ export function CategoriesManager() {
           description="Group documents so people can filter the library."
           actions={<Button icon={<Plus className="size-4" />} onClick={() => setDialog('new')}>New category</Button>}
         />
-        <section className="rounded-xl border border-line bg-surface shadow-card">
+        <section className="glow-frame rounded-xl border border-line bg-surface shadow-card">
           {list.error ? (
             <ErrorState error={list.error} onRetry={list.refetch} />
           ) : !list.data ? (

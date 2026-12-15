@@ -60,4 +60,13 @@ export const mailTemplates = {
       html: layout('Password changed', [intro, 'If you did not do this, reset your password immediately and contact your administrator.']),
     };
   },
+  notification(name: string, title: string, body: string | null, url: string | null): MailContent {
+    const intro = `Hi ${name}, ${title.charAt(0).toLowerCase()}${title.slice(1)}`;
+    const paragraphs = body ? [intro, body] : [intro];
+    return {
+      subject: title,
+      text: `${paragraphs.join('\n\n')}${url ? `\n\nOpen in Vellum: ${url}` : ''}\n\nYou can change which emails you get under Notifications → Preferences.`,
+      html: layout(title, paragraphs, url ? { label: 'Open in Vellum', url } : undefined, 'You can change which emails you get under Notifications → Preferences.'),
+    };
+  },
 };

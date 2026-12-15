@@ -9,7 +9,7 @@ import type { ActivityQueryDto } from './dto/activity-query.dto';
 export interface ActivityRecord {
   action: ActivityAction;
   actorId?: string | null;
-  entityType?: 'user' | 'document' | 'role' | 'category' | 'session' | null;
+  entityType?: 'user' | 'document' | 'role' | 'category' | 'session' | 'project' | 'task' | 'event' | 'log' | 'notification' | null;
   entityId?: string | null;
   entityLabel?: string | null;
   metadata?: Record<string, string | number | boolean | null>;

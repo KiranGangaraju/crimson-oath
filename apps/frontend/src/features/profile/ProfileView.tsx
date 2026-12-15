@@ -19,7 +19,7 @@ export function ProfileView() {
   return (
     <PageContainer width="narrow">
       <PageHeader eyebrow="Account" title="Your profile" description="How you appear to colleagues, and how you sign in." />
-      <div className="rounded-xl border border-line bg-surface p-5 shadow-card sm:p-8">
+      <div className="glow-frame rounded-xl border border-line bg-surface p-5 shadow-card sm:p-8">
         <div className="mb-8 flex flex-col gap-5 border-b border-line pb-8 sm:flex-row sm:items-center sm:justify-between">
           <AvatarEditor />
           <div className="flex flex-wrap gap-2 text-[13px] sm:flex-col sm:items-end">

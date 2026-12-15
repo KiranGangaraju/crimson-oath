@@ -203,7 +203,7 @@ export function DocumentDetailView({ id }: { id: string }) {
       {replaceProgress !== null && <ProgressBar value={replaceProgress} label="Uploading replacement" className="mb-6" />}
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
         <DocumentPreview document={d} />
-        <aside className="rounded-xl border border-line bg-surface p-5 shadow-card">
+        <aside className="glow-frame rounded-xl border border-line bg-surface p-5 shadow-card">
           <Tabs
             label="Document information"
             value={tab}

@@ -1,39 +1,59 @@
 'use client';
 
-import { LogOut, UserRound } from 'lucide-react';
+import { LogOut, Palette, UserRound } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Avatar } from '@/components/ui/Avatar';
 import { Dropdown } from '@/components/ui/Dropdown';
 import { Logo } from '@/components/shared/Logo';
 import { ThemeToggle, type Theme } from '@/components/shared/ThemeToggle';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { ScenePicker } from '@/features/appearance/ScenePicker';
+import { NotificationBell } from '@/features/notifications/NotificationBell';
+import type { Scene } from '@/lib/appearance';
 import { MobileNavigation } from './MobileNavigation';
 
-export function Header({ theme }: { theme: Theme }) {
+function greeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 5) return 'Good night';
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
+export function Header({ theme, scene }: { theme: Theme; scene: Scene }) {
   const { user, logout } = useAuth();
   const router = useRouter();
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-canvas/85 px-4 backdrop-blur-md sm:px-6 lg:px-10">
-      <MobileNavigation />
-      <Logo className="lg:hidden" />
-      <div className="ml-auto flex items-center gap-3">
-        <ThemeToggle initial={theme} />
-        <Dropdown
-          label="Account menu"
-          trigger={
-            <span className="flex items-center gap-2.5 rounded-md py-1 pr-2 pl-1">
-              <Avatar name={user.fullName} src={user.avatarUrl} size="sm" />
-              <span className="hidden text-left sm:block">
-                <span className="block text-sm leading-4 font-medium text-ink">{user.fullName}</span>
-                <span className="block text-xs leading-4 text-ink-3">{user.role.name}</span>
+    <header className="sticky top-0 z-30 px-3 pt-3 sm:px-4 lg:pl-0">
+      <div className="flex h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-3 shadow-card sm:px-5">
+        <MobileNavigation />
+        <Logo className="lg:hidden" />
+        <p className="hidden text-sm text-ink-2 lg:block" suppressHydrationWarning>
+          {greeting()}, <span className="font-semibold text-ink">{user.firstName}</span>
+          <span aria-hidden> ✿</span>
+        </p>
+        <div className="ml-auto flex items-center gap-2 sm:gap-2.5">
+          <NotificationBell />
+          <ScenePicker initial={scene} />
+          <ThemeToggle initial={theme} />
+          <Dropdown
+            label="Account menu"
+            trigger={
+              <span className="flex items-center gap-2.5 rounded-xl py-1 pr-2 pl-1">
+                <Avatar name={user.fullName} src={user.avatarUrl} size="sm" />
+                <span className="hidden text-left sm:block">
+                  <span className="block text-sm leading-4 font-semibold text-ink">{user.fullName}</span>
+                  <span className="block text-xs leading-4 text-ink-3">{user.role.name}</span>
+                </span>
               </span>
-            </span>
-          }
-          items={[
-            { label: 'Your profile', icon: <UserRound />, onSelect: () => router.push('/profile') },
-            { label: 'Sign out', icon: <LogOut />, onSelect: () => void logout(), tone: 'danger' },
-          ]}
-        />
+            }
+            items={[
+              { label: 'Your profile', icon: <UserRound />, onSelect: () => router.push('/profile') },
+              { label: 'Appearance', icon: <Palette />, onSelect: () => router.push('/profile?tab=appearance') },
+              { label: 'Sign out', icon: <LogOut />, onSelect: () => void logout(), tone: 'danger' },
+            ]}
+          />
+        </div>
       </div>
     </header>
   );

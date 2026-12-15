@@ -74,7 +74,7 @@ function UsersTable() {
         description="Invite colleagues, assign roles and manage account access."
         actions={can('users.create') && <Button icon={<UserPlus className="size-4" />} onClick={() => update({ invite: '1' }, false)}>Invite person</Button>}
       />
-      <section className="rounded-xl border border-line bg-surface shadow-card">
+      <section className="glow-frame rounded-xl border border-line bg-surface shadow-card">
         <FilterPanel
           activeCount={activeFilters}
           onClear={() => update({ roleId: '', status: '' })}
