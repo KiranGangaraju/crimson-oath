@@ -8,11 +8,33 @@ import {
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type InputHTMLAttributes,
   type KeyboardEvent,
 } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '@/lib/cn';
 import { fieldClasses } from './field-styles';
+
+const PANEL_WIDTH = 312; // w-[19.5rem]
+const PANEL_HEIGHT = 400; // generous: six week rows plus header and footer
+const GAP = 8;
+
+/**
+ * Where the floating panel goes: under the field, or above it when there isn't room below, right-aligned with the
+ * field and kept on screen. Fixed positioning, so scrolling containers and clipped cards can't cut it off.
+ */
+function placePanel(anchor: HTMLElement): CSSProperties {
+  const rect = anchor.getBoundingClientRect();
+  const left = Math.max(
+    GAP,
+    Math.min(rect.right - PANEL_WIDTH, window.innerWidth - PANEL_WIDTH - GAP),
+  );
+  const below = window.innerHeight - rect.bottom;
+  return below >= PANEL_HEIGHT || below >= rect.top
+    ? { position: 'fixed', left, top: rect.bottom + GAP }
+    : { position: 'fixed', left, bottom: window.innerHeight - rect.top + GAP };
+}
 
 export interface DatePickerProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   invalid?: boolean;
@@ -112,7 +134,10 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   const input = useRef<HTMLInputElement | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState<CSSProperties>({});
+  const [host, setHost] = useState<HTMLElement | null>(null);
   const [initial, setInitial] = useState('');
   const panelId = useId();
 
@@ -133,15 +158,31 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   useEffect(() => {
     if (!open) return;
     const onPointer = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      if (!root.current?.contains(target) && !panel.current?.contains(target)) setOpen(false);
+    };
+    // Follow the field while anything scrolls or the window resizes.
+    const follow = () => {
+      if (root.current) setPlace(placePanel(root.current));
     };
     document.addEventListener('pointerdown', onPointer);
-    return () => document.removeEventListener('pointerdown', onPointer);
+    window.addEventListener('scroll', follow, true);
+    window.addEventListener('resize', follow);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener('scroll', follow, true);
+      window.removeEventListener('resize', follow);
+    };
   }, [open]);
 
   const toggle = () => {
     if (open) return close(false);
     setInitial(input.current?.value ?? '');
+    if (root.current) {
+      setPlace(placePanel(root.current));
+      // Inside a modal <dialog> everything outside it is inert, so the panel lives in the dialog; elsewhere, the body.
+      setHost(root.current.closest('dialog') ?? document.body);
+    }
     setOpen(true);
   };
 
@@ -185,21 +226,32 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
       >
         <CalendarDays className="size-4" aria-hidden />
       </button>
-      {open && (
-        <CalendarPanel
-          id={panelId}
-          value={isKey(initial) ? initial.slice(0, 10) : ''}
-          min={isKey(props.min as string | undefined) ? String(props.min).slice(0, 10) : undefined}
-          max={isKey(props.max as string | undefined) ? String(props.max).slice(0, 10) : undefined}
-          onPick={pick}
-          onClose={() => close(true)}
-        />
-      )}
+      {open &&
+        host &&
+        createPortal(
+          <CalendarPanel
+            ref={panel}
+            style={place}
+            id={panelId}
+            value={isKey(initial) ? initial.slice(0, 10) : ''}
+            min={
+              isKey(props.min as string | undefined) ? String(props.min).slice(0, 10) : undefined
+            }
+            max={
+              isKey(props.max as string | undefined) ? String(props.max).slice(0, 10) : undefined
+            }
+            onPick={pick}
+            onClose={() => close(true)}
+          />,
+          host,
+        )}
     </div>
   );
 });
 
 function CalendarPanel({
+  ref,
+  style,
   id,
   value,
   min,
@@ -207,6 +259,8 @@ function CalendarPanel({
   onPick,
   onClose,
 }: {
+  ref: React.Ref<HTMLDivElement>;
+  style: CSSProperties;
   id: string;
   value: string;
   min?: string;
@@ -249,17 +303,21 @@ function CalendarPanel({
 
   return (
     <div
+      ref={ref}
+      style={style}
       id={id}
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
+          // Close only the calendar, not a dialog it sits in.
+          e.preventDefault();
           e.stopPropagation();
           onClose();
         }
       }}
-      className="glow-frame blade animate-pop absolute top-full right-0 z-50 mt-2 w-[19.5rem] overflow-hidden border border-line-strong bg-surface-solid p-3 shadow-pop"
+      className="glow-frame blade animate-pop z-50 w-[19.5rem] overflow-hidden border border-line-strong bg-surface-solid p-3 shadow-pop"
     >
       <span
         aria-hidden
