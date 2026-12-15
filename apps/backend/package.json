@@ -4,9 +4,9 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "dev": "nest start --watch",
+    "dev": "nest start --watch --exec \"node --use-system-ca\"",
     "build": "prisma generate && nest build",
-    "start": "node dist/main.js",
+    "start": "node --use-system-ca dist/main.js",
     "lint": "eslint \"{src,test,prisma}/**/*.ts\" --max-warnings 0",
     "typecheck": "prisma generate && tsc --noEmit -p tsconfig.json",
     "test": "jest --config jest.config.js",
