@@ -129,14 +129,17 @@ const inflight = new Map<string, { promise: Promise<unknown>; controller: AbortC
 function dedupedGet<T>(path: string, query: Query | undefined, signal: AbortSignal | undefined): Promise<T> {
   const key = buildUrl(path, query);
   let entry = inflight.get(key);
-  if (!entry) {
+  // Never join a request whose last caller already cancelled it (e.g. React Strict Mode's mount → unmount → mount).
+  if (!entry || entry.controller.signal.aborted) {
     const controller = new AbortController();
     const created: { promise: Promise<unknown>; controller: AbortController; users: number } = {
       controller,
       users: 0,
       promise: send(path, { query, signal: controller.signal })
         .then((r) => parse<unknown>(r))
-        .finally(() => inflight.delete(key)),
+        .finally(() => {
+          if (inflight.get(key) === created) inflight.delete(key);
+        }),
     };
     inflight.set(key, created);
     entry = created;

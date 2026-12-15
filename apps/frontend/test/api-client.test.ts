@@ -113,4 +113,16 @@ describe('api client', () => {
     await api.list('/documents', { query: { search: '', page: 2, categoryId: undefined } });
     expect(calls.at(-1)?.url).toBe('http://localhost:3001/api/v1/documents?page=2');
   });
+
+  it('does not hand a cancelled shared request to the next caller (Strict Mode remount)', async () => {
+    routes['/auth/me'] = async () => {
+      await new Promise((r) => setTimeout(r, 5));
+      return json(200, { data: { id: 'u1' } });
+    };
+    const first = new AbortController();
+    const cancelled = api.get('/auth/me', { signal: first.signal });
+    first.abort();
+    await expect(cancelled).rejects.toMatchObject({ code: 'ABORTED' });
+    await expect(api.get('/auth/me', { signal: new AbortController().signal })).resolves.toEqual({ id: 'u1' });
+  });
 });

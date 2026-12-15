@@ -33,9 +33,9 @@
 :root {
   /* Surfaces: translucent so the scene glows through; text contrast is checked against the opaque fallback. */
   --canvas: light-dark(#fbf4f8, #060918);
-  --surface: light-dark(rgb(255 255 255 / 0.8), rgb(15 19 44 / 0.74));
+  --surface: light-dark(rgb(255 255 255 / 0.86), rgb(15 19 44 / 0.82));
   --surface-solid: light-dark(#fffafd, #0f132c);
-  --surface-2: light-dark(rgb(253 247 251 / 0.88), rgb(22 27 58 / 0.82));
+  --surface-2: light-dark(rgb(253 247 251 / 0.92), rgb(22 27 58 / 0.88));
   --sunken: light-dark(rgb(243 233 244 / 0.72), rgb(7 10 28 / 0.62));
   --ink: light-dark(#1d1530, #edf0ff);
   --ink-2: light-dark(#4a3f60, #b8c0e6);
@@ -328,6 +328,7 @@
   }
   /* Glass: raised cards and popovers blur the scene behind them. */
   .shadow-card:where(.bg-surface, .bg-surface-2),
+  .glow-frame:where(.bg-surface, .bg-surface-2),
   .shadow-pop {
     backdrop-filter: blur(18px) saturate(1.35);
     -webkit-backdrop-filter: blur(18px) saturate(1.35);
