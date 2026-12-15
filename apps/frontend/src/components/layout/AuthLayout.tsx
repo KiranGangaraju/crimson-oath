@@ -38,7 +38,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       </aside>
       <main className="relative flex flex-col px-4 py-6 sm:px-8 lg:py-8 lg:pr-8 lg:pl-0">
         <Logo href="/login" className="lg:hidden" />
-        <div className="glow-frame mx-auto my-auto w-full max-w-[460px] animate-rise blade rounded-md border border-line bg-surface px-6 py-9 shadow-pop sm:px-9">
+        <div className="glow-frame mx-auto my-auto w-full max-w-[460px] animate-rise blade rounded-md border border-line bg-surface-solid px-6 py-9 shadow-pop sm:px-9">
           {children}
         </div>
       </main>
