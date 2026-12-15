@@ -12,7 +12,7 @@ export function Avatar({ name, src, size = 'md', className }: { name: string; sr
   const [failed, setFailed] = useState<string | null>(null);
   const url = assetUrl(src);
   const hue = [...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 360;
-  const base = cn('relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium select-none ring-2 ring-surface', SIZES[size], className);
+  const base = cn('relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold select-none ring-2 ring-surface-solid', SIZES[size], className);
 
   if (url && failed !== url) {
     // eslint-disable-next-line @next/next/no-img-element -- authenticated API image; next/image cannot forward credentials
@@ -22,7 +22,7 @@ export function Avatar({ name, src, size = 'md', className }: { name: string; sr
     <span
       aria-hidden
       className={base}
-      style={{ backgroundColor: `oklch(0.9 0.04 ${hue})`, color: `oklch(0.35 0.06 ${hue})` }}
+      style={{ backgroundImage: `linear-gradient(135deg, oklch(0.86 0.09 ${hue}), oklch(0.78 0.12 ${(hue + 50) % 360}))`, color: `oklch(0.3 0.08 ${hue})` }}
     >
       {initials(name)}
     </span>

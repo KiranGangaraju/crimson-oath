@@ -49,17 +49,17 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         if (e.target === e.currentTarget && dismissible) onClose();
       }}
       className={cn(
-        'border border-line bg-surface p-0 text-ink shadow-pop backdrop:animate-fade-in open:flex open:flex-col',
+        'border border-line bg-surface-2 p-0 text-ink shadow-pop ring-1 ring-glow backdrop:animate-fade-in open:flex open:flex-col',
         drawer
-          ? 'm-0 ml-auto h-dvh max-h-dvh w-full max-w-lg animate-slide-in rounded-none rounded-l-xl'
-          : cn('m-auto max-h-[min(90dvh,860px)] w-[calc(100%-2rem)] animate-rise rounded-xl', WIDTHS[size]),
+          ? 'm-0 ml-auto h-dvh max-h-dvh w-full max-w-lg animate-slide-in rounded-none rounded-l-[28px]'
+          : cn('m-auto max-h-[min(90dvh,860px)] w-[calc(100%-2rem)] animate-pop rounded-[28px]', WIDTHS[size]),
       )}
     >
       {open && (
         <>
           <header className="flex items-start justify-between gap-4 border-b border-line px-6 pt-5 pb-4">
             <div>
-              <h2 id={titleId} className="font-display text-xl font-medium tracking-tight">
+              <h2 id={titleId} className="font-display text-xl font-bold tracking-tight">
                 {title}
               </h2>
               {description && (

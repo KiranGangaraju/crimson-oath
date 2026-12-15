@@ -87,7 +87,7 @@ export function CategoriesManager() {
   return (
     <RequirePermission permission="categories.manage">
       <PageContainer width="narrow">
-        <PageHeader
+        <PageHeader kanji="分類" kanjiMeaning="Categories"
           eyebrow="Administration"
           title="Categories"
           description="Group documents so people can filter the library."

@@ -20,7 +20,7 @@ export function UserProfileCard({ user, actions }: { user: UserDetail; actions?:
         <Avatar name={user.fullName} src={user.avatarUrl} size="xl" className="-mt-12 ring-4" />
         <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-2xl font-medium tracking-tight">{user.fullName}</h2>
+            <h2 className="font-display text-2xl font-bold tracking-tight">{user.fullName}</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               <Badge tone="accent">{user.role.name}</Badge>
               <StatusBadge status={user.status} />

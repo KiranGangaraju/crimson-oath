@@ -121,7 +121,7 @@ function UserDetailContent({ id }: { id: string }) {
 
   return (
     <>
-      <PageHeader back={{ href: '/users', label: 'All people' }} title={u.fullName} description={self ? 'This is you.' : undefined} />
+      <PageHeader kanji="仲間" kanjiMeaning="Comrade" back={{ href: '/users', label: 'All people' }} title={u.fullName} description={self ? 'This is you.' : undefined} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-6">
           <UserProfileCard

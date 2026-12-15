@@ -68,7 +68,7 @@ function UsersTable() {
 
   return (
     <PageContainer>
-      <PageHeader
+      <PageHeader kanji="仲間" kanjiMeaning="Comrades"
         eyebrow="Administration"
         title="People"
         description="Invite colleagues, assign roles and manage account access."

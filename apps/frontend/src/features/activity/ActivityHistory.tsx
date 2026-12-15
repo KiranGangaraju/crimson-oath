@@ -38,7 +38,7 @@ export function ActivityHistory() {
 
   return (
     <PageContainer width="narrow">
-      <PageHeader
+      <PageHeader kanji="活動" kanjiMeaning="Activity"
         eyebrow="Audit"
         title="Activity"
         description={can('activity.read') ? 'Every recorded action across the workspace.' : 'Your own sign-ins, uploads and changes.'}

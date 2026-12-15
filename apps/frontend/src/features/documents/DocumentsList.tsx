@@ -88,7 +88,7 @@ export function DocumentsList() {
 
   return (
     <PageContainer>
-      <PageHeader
+      <PageHeader kanji="書類" kanjiMeaning="Documents"
         eyebrow="Library"
         title="Documents"
         description="Everything you own, everything shared with you, and the workspace library."

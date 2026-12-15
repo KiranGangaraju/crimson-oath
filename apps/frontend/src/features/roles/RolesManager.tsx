@@ -104,7 +104,7 @@ function RolesContent() {
 
   return (
     <PageContainer>
-      <PageHeader
+      <PageHeader kanji="役割" kanjiMeaning="Roles"
         eyebrow="Administration"
         title="Roles & permissions"
         description="Roles bundle permissions. Everyone has exactly one role."

@@ -177,7 +177,7 @@ export function DocumentDetailView({ id }: { id: string }) {
 
   return (
     <PageContainer>
-      <PageHeader
+      <PageHeader kanji="書類" kanjiMeaning="Document"
         back={{ href: '/documents', label: 'All documents' }}
         title={d.title}
         description={`${d.originalName} · ${formatBytes(d.size)}`}

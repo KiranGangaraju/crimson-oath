@@ -29,7 +29,7 @@ export function Tabs<K extends string>({ items, value, onChange, label }: { item
   const active = items[index];
   return (
     <div>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex gap-1 overflow-x-auto border-b border-line">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-2xl border border-line bg-surface p-1 shadow-card">
         {items.map((item) => {
           const selected = item.key === value;
           return (
@@ -46,8 +46,8 @@ export function Tabs<K extends string>({ items, value, onChange, label }: { item
               tabIndex={selected ? 0 : -1}
               onClick={() => onChange(item.key)}
               className={cn(
-                'relative -mb-px flex items-center gap-2 border-b-2 px-3 pt-2 pb-3 text-sm font-medium whitespace-nowrap transition-colors [&>svg]:size-4',
-                selected ? 'border-accent text-ink' : 'border-transparent text-ink-3 hover:text-ink',
+                'relative flex h-9 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 [&>svg]:size-4',
+                selected ? 'bg-accent-gradient text-white shadow-glow' : 'text-ink-3 hover:bg-accent-soft hover:text-ink',
               )}
             >
               {item.icon}

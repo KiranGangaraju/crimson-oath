@@ -6,16 +6,16 @@ import { useState, type ReactNode } from 'react';
 export function ChartCard({ title, description, chart, table, className }: { title: string; description?: string; chart: ReactNode; table: ReactNode; className?: string }) {
   const [view, setView] = useState<'chart' | 'table'>('chart');
   return (
-    <section className={`rounded-xl border border-line bg-surface p-5 shadow-card ${className ?? ''}`} aria-label={title}>
+    <section className={`glow-frame rounded-xl border border-line bg-surface p-5 shadow-card ${className ?? ''}`} aria-label={title}>
       <header className="mb-5 flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-medium">{title}</h2>
+          <h2 className="font-display text-lg font-bold">{title}</h2>
           {description && <p className="mt-0.5 text-[13px] text-ink-3">{description}</p>}
         </div>
         <button
           type="button"
           onClick={() => setView((v) => (v === 'chart' ? 'table' : 'chart'))}
-          className="shrink-0 rounded-sm text-[13px] text-accent-text hover:underline"
+          className="shrink-0 rounded-full border border-line bg-surface-2 px-3 py-1 text-[12px] font-semibold text-accent-text transition-colors hover:border-accent/50"
           aria-pressed={view === 'table'}
         >
           {view === 'chart' ? 'View as table' : 'View as chart'}

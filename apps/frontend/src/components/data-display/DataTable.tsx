@@ -66,7 +66,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, loading, refreshi
                   key={col.key}
                   scope="col"
                   aria-sort={ariaSort(col)}
-                  className={cn('h-11 px-4 text-[12px] font-medium tracking-wide text-ink-3 uppercase first:pl-5 last:pr-5', col.align === 'right' ? 'text-right' : 'text-left', col.hideBelow && HIDE[col.hideBelow])}
+                  className={cn('h-11 px-4 text-[11px] font-bold tracking-[0.12em] text-ink-3 uppercase first:pl-5 last:pr-5', col.align === 'right' ? 'text-right' : 'text-left', col.hideBelow && HIDE[col.hideBelow])}
                 >
                   {col.sortable && onSort ? (
                     <button
@@ -86,7 +86,7 @@ export function DataTable<T>({ caption, columns, rows, rowKey, loading, refreshi
           </thead>
           <tbody className="divide-y divide-line">
             {rows.map((row) => (
-              <tr key={rowKey(row)} className="group transition-colors hover:bg-surface-2">
+              <tr key={rowKey(row)} className="group transition-colors hover:bg-accent-soft">
                 {columns.map((col) => (
                   <td key={col.key} className={cn('px-4 py-3 align-middle first:pl-5 last:pr-5', col.align === 'right' && 'text-right', col.hideBelow && HIDE[col.hideBelow], col.className)}>
                     {col.cell(row)}
