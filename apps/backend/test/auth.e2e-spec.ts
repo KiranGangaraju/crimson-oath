@@ -39,8 +39,11 @@ describe('Authentication (integration)', () => {
   it('registers, blocks login until verified, then verifies via single-use token', async () => {
     const client = await new Client(app).init();
     const first = await register(client).expect(202);
+    const firstToken = await tokenFromOutbox(email, 'Confirm');
     const duplicate = await register(client).expect(202);
     expect(duplicate.body).toEqual(first.body);
+    // Signing up again before confirming re-sends a fresh verification link.
+    expect(await tokenFromOutbox(email, 'Confirm')).not.toBe(firstToken);
 
     const blocked = await client.post('/auth/login', { email, password: STRONG_PASSWORD }).expect(403);
     expect(blocked.body.error.code).toBe('EMAIL_NOT_VERIFIED');

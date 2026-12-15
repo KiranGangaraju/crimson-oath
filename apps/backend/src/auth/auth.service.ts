@@ -39,10 +39,16 @@ export class AuthService {
   async register(dto: RegisterDto, ctx: RequestContext): Promise<void> {
     const existing = await this.prisma.user.findUnique({
       where: { email: dto.email },
-      select: { id: true, firstName: true },
+      select: { id: true, firstName: true, emailVerifiedAt: true, passwordHash: true, status: true },
     });
     const passwordHash = await this.passwords.hash(dto.password);
 
+    // Someone who signed up but never confirmed gets a fresh verification link (the response is the
+    // same either way, so this reveals nothing). Invited accounts without a password are excluded.
+    if (existing && !existing.emailVerifiedAt && existing.passwordHash && existing.status === 'PENDING') {
+      await this.resendVerification(dto.email);
+      return;
+    }
     if (existing) {
       await this.mail.send(
         dto.email,
