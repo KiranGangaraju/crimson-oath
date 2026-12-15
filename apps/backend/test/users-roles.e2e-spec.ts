@@ -1,4 +1,5 @@
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import { DEFAULT_ROLE_PERMISSIONS, PERMISSION_DEFINITIONS } from '@vellum/shared';
 import { ADMIN, type Client, createApp, provisionUser, signedIn } from './helpers';
 
 describe('User management, roles and authorization (integration)', () => {
@@ -110,7 +111,9 @@ describe('User management, roles and authorization (integration)', () => {
     await admin.delete(`/roles/${id}`).expect(204);
     await admin.get(`/roles/${id}`).expect(404);
     const permissions = await admin.get('/permissions').expect(200);
-    expect(permissions.body.data).toHaveLength(12);
+    expect(permissions.body.data).toHaveLength(PERMISSION_DEFINITIONS.length);
+    // Restore the built-in member role so later suites see the seeded permissions.
+    await admin.put(`/roles/${roleId('member')}/permissions`, { permissions: [...DEFAULT_ROLE_PERMISSIONS.member] }).expect(200);
   });
 
   it('invites, resends and deletes users', async () => {

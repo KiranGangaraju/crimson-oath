@@ -33,7 +33,7 @@ export function configureApp(app: NestExpressApplication): AppConfigService {
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', CSRF_HEADER, 'X-Request-Id', ENCRYPTION.keyHeader],
-    exposedHeaders: ['X-Request-Id', 'Content-Disposition', ENCRYPTION.flagHeader],
+    exposedHeaders: ['X-Request-Id', 'Content-Disposition', 'X-Export-Rows', 'X-Export-Truncated', ENCRYPTION.flagHeader],
     maxAge: 600,
   });
   if (config.payloadEncryption) app.use(payloadEncryptionMiddleware(app.get(PayloadCryptoService)));

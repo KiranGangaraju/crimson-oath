@@ -15,6 +15,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useApiQuery } from '@/hooks/useApiQuery';
 import { api } from '@/lib/api/client';
 import { formatBytes, formatNumber } from '@/lib/format';
+import { MyTasksPanel, UpcomingEventsPanel } from './DashboardAgenda';
 import { CategoryChart, FileTypeChart, UploadsChart } from './charts';
 import { HeroBanner } from './HeroBanner';
 
@@ -58,6 +59,13 @@ export function DashboardView() {
               <StatCard loading={isLoading} label="Due for review" icon={<CalendarClock />} value={formatNumber(data?.documents.dueForReview ?? 0)} hint="Within the next 30 days" />
             )}
           </div>
+
+          {(can('projects.read') || can('calendar.read')) && (
+            <div className="grid gap-4 lg:grid-cols-2">
+              {can('projects.read') && <MyTasksPanel />}
+              {can('calendar.read') && <UpcomingEventsPanel />}
+            </div>
+          )}
 
           {isLoading || !data ? (
             <div className="grid gap-4 lg:grid-cols-3">

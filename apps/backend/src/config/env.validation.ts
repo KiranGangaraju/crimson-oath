@@ -115,6 +115,11 @@ export class EnvironmentVariables {
   @Transform(toBool)
   @IsBoolean()
   PAYLOAD_ENCRYPTION = true;
+
+  /** Record one metadata-only row per API request for the API logs module (no bodies, no query values). */
+  @Transform(toBool)
+  @IsBoolean()
+  API_LOGS_ENABLED = true;
 }
 
 export function validateEnv(config: Record<string, unknown>): EnvironmentVariables {

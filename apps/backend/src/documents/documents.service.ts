@@ -2,6 +2,7 @@ import { Injectable, type StreamableFile } from '@nestjs/common';
 import {
   ACTIVITY_ACTIONS,
   DOCUMENT_FILE_TYPES,
+  NOTIFICATION_TYPES,
   fileExtension,
   isFutureDate,
   parseIsoDate,
@@ -19,6 +20,7 @@ import { can, type AuthUser, type RequestContext } from '../common/auth-user';
 import { paginated, skipTake, type Paginated } from '../common/utils/pagination';
 import { blankToNull } from '../common/utils/strings';
 import { ActivityLogsService } from '../activity-logs/activity-logs.service';
+import { NotificationCenterService } from '../notification-center/notification-center.service';
 import type { ActivityQueryDto } from '../activity-logs/dto/activity-query.dto';
 import { StorageService } from '../storage/storage.service';
 import { MalwareScannerService } from '../storage/malware-scanner.service';
@@ -68,6 +70,7 @@ export class DocumentsService {
     private readonly storage: StorageService,
     private readonly scanner: MalwareScannerService,
     private readonly activity: ActivityLogsService,
+    private readonly notifications: NotificationCenterService,
   ) {}
 
   /** Row-level access rule shared by every read path: never trust an id alone. */
@@ -163,6 +166,7 @@ export class DocumentsService {
           metadata: { size: file.size, type: verified.extension },
           ipAddress: ctx.ipAddress,
         });
+        await this.notifyShared(user, document.id, document.title, recipients);
         return this.toDetail(document, user);
       } catch (error) {
         await this.storage.remove('documents', key);
@@ -211,6 +215,7 @@ export class DocumentsService {
       metadata: sharesChanged ? { visibility: document.visibility, recipients: document.shares.length } : {},
       ipAddress: ctx.ipAddress,
     });
+    if (sharesChanged) await this.notifyShared(user, id, document.title, recipients.filter((userId) => !current.includes(userId)));
     return this.toDetail(document, user);
   }
 
@@ -272,6 +277,20 @@ export class DocumentsService {
   async history(user: AuthUser, id: string, query: ActivityQueryDto): Promise<Paginated<ActivityEntry>> {
     await this.findAccessible(user, id, {});
     return this.activity.list({ ...query, entityType: 'document', entityId: id }, {});
+  }
+
+  /** Tells people newly added to a document's share list; delivery never fails the document operation. */
+  private async notifyShared(actor: AuthUser, documentId: string, title: string, userIds: string[]): Promise<void> {
+    if (userIds.length === 0) return;
+    await this.notifications.notify(
+      userIds.map((userId) => ({
+        userId,
+        type: NOTIFICATION_TYPES.DOCUMENT_SHARED,
+        title: `A document was shared with you: ${title}`,
+        link: `/documents/${documentId}`,
+        actorId: actor.id,
+      })),
+    );
   }
 
   private async findAccessible<I extends Prisma.DocumentInclude>(user: AuthUser, id: string, include: I) {

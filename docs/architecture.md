@@ -13,9 +13,17 @@ The shared package is the single source for permission keys, limits (field lengt
 
 ## Backend
 
-One NestJS module per domain: `auth`, `users`, `profiles`, `documents` (with categories), `roles`, `permissions`, `dashboard`, `activity-logs`, `notifications`, `storage`, `database`, `health`, `config`.
+One NestJS module per domain: `auth`, `users`, `profiles`, `documents` (with categories), `roles`, `permissions`, `dashboard`, `activity-logs`, `notifications` (mail), `notification-center` (in-app), `projects`, `calendar`, `api-logs`, `security`, `storage`, `database`, `health`, `config`.
 
-Request pipeline (in order): request-id + access log middleware → Helmet/CORS/body limits → throttler → `JwtAuthGuard` (opt out with `@Public()`) → `CsrfGuard` (unsafe methods) → `PermissionsGuard` (`@RequirePermissions(...)`) → global `ValidationPipe` (whitelist, forbid unknown, transform) → controller → service → `EnvelopeInterceptor` → `AllExceptionsFilter`.
+Modules added with the workspace release:
+
+- **projects** — `Project`, `ProjectMember` (OWNER/EDITOR/VIEWER), `Task`, `TaskComment`. Endpoints under `/projects` and `/tasks` use GET/POST/PUT/PATCH/DELETE. Row-level access is checked against the caller's project role; non-members get 404 unless they hold `projects.manage`. Tasks are numbered per project (`KEY-n`) and ordered with fractional positions (`PUT /tasks/:id/position`).
+- **calendar** — `CalendarEvent`, `EventAttendee` with RSVP. Visibility PRIVATE / ATTENDEES / WORKSPACE. `GET /events/:id/ics` serves RFC 5545 files. Changing an event's time resets RSVPs.
+- **notification-center** — `Notification` and `NotificationPreference`. Other modules call `NotificationCenterService.notify()`, which never throws, skips the actor and honours preferences (in-app on, email off by default).
+- **api-logs** — middleware records method, path, status, duration, user and whether the encrypted channel was used (never bodies or query values) into `ApiRequestLog` in batches. Retention lives in `AppSetting` and an hourly job purges old rows. `GET /logs/audit/export` streams activity as CSV. Disable with `API_LOGS_ENABLED=false`.
+- **security** — payload encryption: `POST /secure/handshake` plus a middleware that decrypts requests and encrypts responses (see security.md).
+
+Request pipeline (in order): request-id + access log middleware → Helmet/CORS/body limits → payload decryption (when an `x-enc-key` header is sent) → API request logging → throttler → `JwtAuthGuard` (opt out with `@Public()`) → `CsrfGuard` (unsafe methods) → `PermissionsGuard` (`@RequirePermissions(...)`) → global `ValidationPipe` (whitelist, forbid unknown, transform) → controller → service → `EnvelopeInterceptor` → `AllExceptionsFilter`.
 
 Responses:
 
@@ -42,7 +50,8 @@ Uploads stream to a temp file on disk (never buffered in memory), then: size lim
 - `src/lib/api/client.ts` — `fetch` wrapper: credentials, CSRF header, single-flight token refresh (cross-tab via Web Locks), de-duplicated GETs, XHR uploads with progress.
 - `src/hooks/useApiQuery.ts` — small keyed cache with prefix invalidation; list state lives in the URL (`useQueryState`) so views are shareable.
 - Forms: React Hook Form + Zod (`useZodForm`), validated on blur and submit, server field errors mapped back onto inputs, duplicate submits blocked, unsaved-changes guard on edit forms.
-- Theme: light/dark/system via a class on `<html>` persisted in a cookie (no flash); tokens use CSS `light-dark()`.
+- Theme: light/dark/system via a class on `<html>` persisted in a cookie (no flash; dark by default); tokens use CSS `light-dark()`. A scene cookie (`vellum_scene`: bloodmoon, inferno, shadow, steel) sets `data-scene` for the illustrated backdrop (`SceneBackdrop`, original SVG artwork). A personal wallpaper can replace it and is kept only in the browser's localStorage. Motion respects `prefers-reduced-motion`, and the backdrop is hidden in forced-colors mode.
+- `src/lib/api/secure-channel.ts` — ECDH handshake and AES-GCM sealing of every request and response; `NEXT_PUBLIC_PAYLOAD_ENCRYPTION=off` disables it.
 
 ## Conventions
 

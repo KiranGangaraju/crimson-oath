@@ -33,6 +33,7 @@ export class AppConfigService {
   readonly swaggerEnabled: boolean;
   readonly rateLimitDisabled: boolean;
   readonly payloadEncryption: boolean;
+  readonly apiLogsEnabled: boolean;
 
   constructor(config: ConfigService) {
     // Values were validated and defaulted by validateEnv at startup.
@@ -64,5 +65,6 @@ export class AppConfigService {
     this.swaggerEnabled = get('SWAGGER_ENABLED');
     this.rateLimitDisabled = get('RATE_LIMIT_DISABLED');
     this.payloadEncryption = get('PAYLOAD_ENCRYPTION');
+    this.apiLogsEnabled = get('API_LOGS_ENABLED');
   }
 }
